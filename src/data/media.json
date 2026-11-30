@@ -1,0 +1,87 @@
+[
+  {
+    "id": "buffalo-ai-data-science-symposium-2026",
+    "kind": "Invited talk",
+    "title": "AI and Data Science Symposium",
+    "talkTitle": "AI Bias and Market Shortcuts",
+    "source": "University at Buffalo",
+    "location": "Buffalo, NY",
+    "date": "2026-09-24",
+    "url": "https://www.buffalo.edu/ai-data-science/news-events/events/iad-days/2026-symposium.html"
+  },
+  {
+    "id": "stanford-ai-as-a-catalyst-2026",
+    "kind": "Panel",
+    "title": "AI as a Catalyst",
+    "talkTitle": "How do we take control of the AI narrative from the tech companies?",
+    "source": "Stanford University",
+    "location": "Palo Alto, CA",
+    "date": "2026-05-02",
+    "url": "https://criticaldata.mit.edu/events/san-francisco-2026",
+    "links": [
+      {
+        "label": "Program",
+        "url": "https://criticaldata.mit.edu/events/san-francisco-2026/day-2"
+      }
+    ]
+  },
+  {
+    "id": "ama-changemeded-2025",
+    "kind": "Panel",
+    "title": "ChangeMedEd 2025",
+    "talkTitle": "How AI Will Force Transformation of Medical Education",
+    "source": "American Medical Association",
+    "location": "Chicago, IL",
+    "date": "2025-09",
+    "url": "https://www.ama-assn.org/membership/events/changemeded-2025"
+  },
+  {
+    "id": "mit-news-changing-conversation-2025",
+    "kind": "News",
+    "title": "Changing the conversation in health care",
+    "source": "MIT News",
+    "date": "2025-07-09",
+    "url": "https://news.mit.edu/2025/changing-conversation-health-care-0709"
+  },
+  {
+    "id": "choc-pediatric-lifespan-data-science-2025",
+    "kind": "Panel",
+    "title": "Pediatric & Lifespan Data Science Conference",
+    "talkTitle": "Future of AI in Medicine: Distinguishing Hype from Reality",
+    "source": "CHOC Research",
+    "location": "Anaheim, CA",
+    "date": "2025-04-11",
+    "url": "https://care.choc.org/experts-address-the-most-pressing-challenges-at-pediatric-lifespan-data-science-conference/",
+    "links": [
+      {
+        "label": "Program",
+        "url": "https://care.choc.org/wp-content/uploads/2025/05/Data_science_conference_2025-1-1.pdf"
+      }
+    ]
+  },
+  {
+    "id": "mit-ai-health-equity-ethics-2025",
+    "kind": "Panel",
+    "title": "AI, Health Equity, and Ethics Symposium",
+    "talkTitle": "Advancing Health Equity through Participatory Action",
+    "source": "Massachusetts Institute of Technology",
+    "location": "Cambridge, MA",
+    "date": "2025-01-16",
+    "url": "https://pkgcenter.mit.edu/about/upcoming-events/past-events/ai-health-equity-and-ethics-symposium/"
+  },
+  {
+    "id": "un-igf-global-majority-2024",
+    "kind": "Panel",
+    "title": "Data and AI Governance from the Global Majority",
+    "source": "United Nations Internet Governance Forum",
+    "location": "Riyadh, Saudi Arabia",
+    "date": "2024-12-18",
+    "url": "https://www.intgovforum.org/en/content/igf-2024-dc-daig-data-and-ai-governance-from-the-global-majority",
+    "links": [
+      {
+        "label": "Recording",
+        "url": "https://www.youtube.com/watch?v=F_t03Go33yQ"
+      }
+    ]
+  }
+]

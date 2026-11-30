@@ -45,4 +45,29 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { publications };
+/**
+ * Public pages about his talks, and press that quotes or names him, listed at
+ * the end of the publications page. Each entry links to a page that names him.
+ */
+const media = defineCollection({
+  loader: file('src/data/media.json'),
+  schema: z.strictObject({
+    id: z.string(),
+    kind: z.enum(['Keynote', 'Invited talk', 'Panel', 'News']),
+    /** Event name for talks and panels; the headline, as published, for news. */
+    title: z.string(),
+    /** The talk's own title, when it had one. */
+    talkTitle: z.string().optional(),
+    /** Who hosted the event, or the outlet that published the piece. */
+    source: z.string(),
+    location: z.string().optional(),
+    /** When the talk was given or the piece published; a month is enough. */
+    date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'Use YYYY-MM-DD or YYYY-MM'),
+    /** The page the title links to. */
+    url: z.url(),
+    /** Other pages about the same talk, such as a recording. */
+    links: z.array(z.strictObject({ label: z.string(), url: z.url() })).optional(),
+  }),
+});
+
+export const collections = { publications, media };
