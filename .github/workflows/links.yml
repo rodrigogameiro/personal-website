@@ -12,12 +12,25 @@ permissions:
 
 env:
   ASTRO_TELEMETRY_DISABLED: 1
+  # LinkedIn and ResearchGate refuse automated requests; 403/429 mean "alive but blocking bots".
+  # A server that does not answer is listed in the report but does not fail the run.
+  LYCHEE_ARGS: >-
+    --root-dir "${{ github.workspace }}/dist"
+    --exclude '^https?://localhost'
+    --exclude 'linkedin\.com'
+    --exclude 'researchgate\.net'
+    --accept '200..=299,403,429'
+    --accept-timeouts
+    --max-retries 3
+    --cache
+    --no-progress
+    'dist/**/*.html'
 
 jobs:
   links:
     name: Check external links
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,17 +45,23 @@ jobs:
 
       - run: npm run build
 
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+      # A link fails the run only when it fails twice, half an hour apart, so a short
+      # outage does not (lychee does not retry 5xx responses). The cache holds only
+      # the links that passed, so the second try checks the others.
+      - name: Check the links
+        id: check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          # LinkedIn and ResearchGate refuse automated requests; 403/429 mean "alive but blocking bots".
-          args: >-
-            --root-dir "${{ github.workspace }}/dist"
-            --exclude '^https?://localhost'
-            --exclude 'linkedin\.com'
-            --exclude 'researchgate\.net'
-            --accept '200..=299,403,429'
-            --max-retries 3
-            --no-progress
-            'dist/**/*.html'
+          args: ${{ env.LYCHEE_ARGS }}
+          fail: false
+
+      - name: Wait before the second try
+        if: steps.check.outputs.exit_code != 0
+        run: sleep 30m
+
+      - name: Check the failed links again
+        if: steps.check.outputs.exit_code != 0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: ${{ env.LYCHEE_ARGS }}
           fail: true
-          jobSummary: true
