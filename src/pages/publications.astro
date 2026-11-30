@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import MediaItem from '../components/MediaItem.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import { person, profiles } from '../data/profile';
+import { getMedia } from '../lib/media';
 import { getPublications } from '../lib/publications';
-import { pageGraph, publicationList } from '../lib/schema';
+import { mediaList, pageGraph, publicationList } from '../lib/schema';
 import { absoluteUrl } from '../lib/site';
 
 const title = `Publications · ${person.name}`;
@@ -31,6 +33,9 @@ const sections = [
   },
 ];
 
+// Talks and press, after the publications.
+const media = await getMedia();
+
 const base = absoluteUrl('/', Astro.site);
 const pageUrl = absoluteUrl(Astro.url.pathname, Astro.site);
 const schema = pageGraph({
@@ -44,6 +49,7 @@ const schema = pageGraph({
     sections.flatMap((section) => section.items),
     { base, pageUrl },
   ),
+  nodes: media.length > 0 ? [mediaList(media, { base, pageUrl })] : [],
 });
 
 const scholar = profiles.find((p) => p.id === 'scholar');
@@ -88,6 +94,20 @@ const orcid = profiles.find((p) => p.id === 'orcid');
         </section>
       ),
   )}
+
+  {media.length > 0 && (
+    <section class="section" id="media" aria-labelledby="media-title">
+      <h2 class="section-label" id="media-title">
+        Media
+      </h2>
+      <p class="section-note">Selected talks and press coverage, newest first.</p>
+      <ol class="media-list">
+        {media.map((item) => (
+          <MediaItem item={item} />
+        ))}
+      </ol>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
@@ -106,7 +126,8 @@ const orcid = profiles.find((p) => p.id === 'orcid');
     font-size: 0.9375rem;
   }
 
-  .pub-list {
+  .pub-list,
+  .media-list {
     list-style: none;
   }
 </style>

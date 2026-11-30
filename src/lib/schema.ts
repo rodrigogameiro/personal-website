@@ -4,10 +4,12 @@
  * The home page carries the full graph: WebSite + ProfilePage + Person and the
  * organizations they reference, joined by @id. Other pages describe themselves
  * and point back to the same Person by @id; the publications page also lists
- * each published work, with the Person among its authors. Every fact marked up
- * is shown on the page that carries it. The graph has no contact details.
+ * each published work, with the Person among its authors, and each media page
+ * (about a talk, or a press piece) that mentions him. Every fact marked up is
+ * shown on the page that carries it. The graph has no contact details.
  */
 import { person, profiles, bio } from '../data/profile';
+import type { MediaItem } from './media';
 import { doiUrl, isSelfAuthor, primaryUrl, pubmedUrl, type Publication } from './publications';
 import { siteConfig } from '../site.config';
 
@@ -156,8 +158,10 @@ export function pageGraph(opts: {
   type?: 'WebPage' | 'CollectionPage';
   /** What the page mainly presents, such as the list of publications. */
   mainEntity?: object;
+  /** Further nodes for the graph, such as the media list. */
+  nodes?: object[];
 }) {
-  const { base, url, pageTitle, description, type = 'WebPage', mainEntity } = opts;
+  const { base, url, pageTitle, description, type = 'WebPage', mainEntity, nodes = [] } = opts;
   const id = ids(base);
   return {
     '@context': 'https://schema.org',
@@ -185,6 +189,7 @@ export function pageGraph(opts: {
         name: person.name,
         url: base,
       },
+      ...nodes,
     ],
   };
 }
@@ -259,5 +264,44 @@ export function publicationList(pubs: Publication[], opts: { base: string; pageU
         },
       };
     }),
+  };
+}
+
+/**
+ * The media entries on the publications page, in page order, as an ItemList.
+ * Each item is the page its title links to, marked as mentioning the Person:
+ * news as NewsArticle, pages about talks as WebPage. Talks are not marked up
+ * as Event: Google's Event guidelines allow it only on a page about a single
+ * event that the public can attend.
+ */
+export function mediaList(items: MediaItem[], opts: { base: string; pageUrl: string }) {
+  const id = ids(opts.base);
+  return {
+    '@type': 'ItemList',
+    '@id': `${opts.pageUrl}#media`,
+    name: 'Media',
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item:
+        item.kind === 'News'
+          ? {
+              '@type': 'NewsArticle',
+              '@id': `${opts.pageUrl}#${item.id}`,
+              headline: item.title,
+              url: item.url,
+              datePublished: item.date,
+              publisher: { '@type': 'Organization', name: item.source },
+              mentions: { '@id': id.person },
+            }
+          : {
+              '@type': 'WebPage',
+              '@id': `${opts.pageUrl}#${item.id}`,
+              name: item.title,
+              url: item.url,
+              mentions: { '@id': id.person },
+            },
+    })),
   };
 }

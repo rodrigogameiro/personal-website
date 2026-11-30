@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import Sep from './Sep.astro';
+import type { MediaItem } from '../lib/media';
+import { formatMonthYear } from '../lib/site';
+
+interface Props {
+  item: MediaItem;
+}
+
+const { item } = Astro.props;
+---
+
+<li class="media" id={item.id}>
+  <h3 class="media-title">
+    <a href={item.url}>{item.title}</a>
+  </h3>
+  {item.talkTitle && <p class="media-talk">“{item.talkTitle}”</p>}
+  <p class="media-source">
+    {item.kind === 'News' ? <cite>{item.source}</cite> : <span>{item.source}</span>}
+    {item.location && (
+      <>
+        <Sep />
+        <span>{item.location}</span>
+      </>
+    )}
+    <Sep />
+    <time datetime={item.date}>{formatMonthYear(item.date)}</time>
+  </p>
+  <p class="media-meta">
+    <span class="tag">{item.kind}</span>
+    {item.links?.map((link) => (
+      <a class="media-link" href={link.url}>
+        {link.label}
+        <Icon name="arrow-up-right" size={12} />
+      </a>
+    ))}
+  </p>
+</li>
+
+<style>
+  .media {
+    list-style: none;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .media:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .media-title {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .media-title a {
+    color: var(--fg);
+    text-decoration-color: transparent;
+  }
+
+  .media-title a:hover {
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  .media-talk {
+    margin-top: 0.15rem;
+    color: var(--fg-soft);
+    font-size: 0.9375rem;
+    font-style: italic;
+  }
+
+  .media-source {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .media-source cite {
+    color: var(--fg-soft);
+    font-style: italic;
+  }
+
+  .media-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    margin-top: 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--hairline);
+    color: var(--fg-soft);
+    font-weight: 550;
+    line-height: 1.5;
+  }
+
+  .media-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: 0.15rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .media-link:hover {
+    text-decoration: underline;
+  }
+</style>
