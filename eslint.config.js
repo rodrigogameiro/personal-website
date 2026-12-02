@@ -21,7 +21,13 @@ const gitInfoExcludes = (() => {
 
 export default defineConfig([
   // Build output, generated types, Wrangler's local state, and paths in .git/info/exclude.
-  globalIgnores(['dist/', '.astro/', '.wrangler/', ...gitInfoExcludes]),
+  globalIgnores([
+    'dist/',
+    '.astro/',
+    'worker/worker-configuration.d.ts',
+    '.wrangler/',
+    ...gitInfoExcludes,
+  ]),
   js.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,

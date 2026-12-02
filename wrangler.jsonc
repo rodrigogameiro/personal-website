@@ -4,6 +4,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "personal-website",
   "compatibility_date": "2026-11-26",
+  // Runs only for requests that match no file in dist/: it serves unlisted files
+  // and sends everything else to the 404 page.
+  "main": "worker/index.ts",
+  // Includes page loads in a browser (navigation requests), which Cloudflare
+  // would otherwise answer with the 404 page without running the Worker.
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   // Deploying attaches the domain and creates its DNS record and certificate.
   "routes": [{ "pattern": "rodrigogameiro.com", "custom_domain": true }],
   // No second public copy of the site: no workers.dev address, no preview URLs.
@@ -11,10 +17,14 @@
   "preview_urls": false,
   "assets": {
     "directory": "./dist",
+    // How the Worker reaches the files in dist/ (env.ASSETS).
+    "binding": "ASSETS",
     // Unknown paths get dist/404.html with a real 404 status.
     "not_found_handling": "404-page",
     // /publications redirects to /publications/ (a 307; public/_redirects makes
     // it a 301), matching trailingSlash: 'always'.
     "html_handling": "auto-trailing-slash",
   },
+  // Unlisted files, kept out of this repository (see worker/index.ts).
+  "kv_namespaces": [{ "binding": "UNLISTED", "id": "e6ec787a5e8d40ce84b3b0b7da2428a5" }],
 }
