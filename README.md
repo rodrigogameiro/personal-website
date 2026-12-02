@@ -30,7 +30,7 @@ The site runs at <http://localhost:4321>.
 | `npm run build`              | Static build to `dist/`                                                     |
 | `npm run preview`            | Serve the built site locally                                                |
 | `npm run preview:cloudflare` | Serve the built site through Cloudflare's runtime (headers, redirects, 404) |
-| `npm run check`              | Type-check Astro and TypeScript files                                       |
+| `npm run check`              | Type-check Astro and TypeScript files, and the Worker                       |
 | `npm run lint`               | ESLint (TypeScript, Astro and accessibility rules)                          |
 | `npm run format`             | Format with Prettier (`format:check` verifies only)                         |
 | `npm run validate:html`      | Validate the built HTML                                                     |
@@ -59,20 +59,23 @@ The publications and media schemas live in [`src/content.config.ts`](src/content
 ├── .github/              CI, weekly external-link check, Dependabot
 ├── public/               favicons, response headers and redirects
 ├── scripts/              favicon generator
-└── src/
-    ├── assets/           portrait (optimized at build time)
-    ├── components/       Header, Footer, PublicationItem, WorkTheme, …
-    ├── data/             all site content
-    ├── layouts/          BaseLayout: <head>, SEO and structured data
-    ├── lib/              data access, JSON-LD builders, image generation
-    ├── pages/            /, /publications/, 404, robots.txt, images
-    ├── scripts/          theme switch, inlined in the page head
-    └── styles/           design tokens, base styles and the glass material
+├── src/
+│   ├── assets/           portrait (optimized at build time)
+│   ├── components/       Header, Footer, PublicationItem, WorkTheme, …
+│   ├── data/             all site content
+│   ├── layouts/          BaseLayout: <head>, SEO and structured data
+│   ├── lib/              data access, JSON-LD builders, image generation
+│   ├── pages/            /, /publications/, 404, robots.txt, images
+│   ├── scripts/          theme switch, inlined in the page head
+│   └── styles/           design tokens, base styles and the glass material
+└── worker/               Cloudflare Worker: unlisted files and the 404 page
 ```
 
 ## Deployment
 
 The site is served by **Cloudflare Workers static assets** ([`wrangler.jsonc`](wrangler.jsonc)) at its one canonical origin, `https://rodrigogameiro.com`. [`public/_headers`](public/_headers) sets the response headers, and [`public/_redirects`](public/_redirects) the permanent redirects within the site.
+
+Requests that match no file go to a small Worker, [`worker/index.ts`](worker/index.ts). It serves unlisted files, which are shared by link and stored in Workers KV rather than in this repository, and returns the 404 page for everything else.
 
 ## License
 

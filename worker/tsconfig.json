@@ -1,0 +1,11 @@
+{
+  // The Worker runs on Cloudflare's runtime, not in a browser or in Node, so it is
+  // checked on its own, against the runtime and binding types that `wrangler types`
+  // writes to worker-configuration.d.ts (`npm run check` regenerates them).
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": []
+  },
+  "include": ["index.ts", "worker-configuration.d.ts"]
+}
