@@ -68,7 +68,13 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
     view-transition-name: site-nav;
     pointer-events: auto;
     display: flex;
-    align-items: center;
+    /*
+     * Baseline, not center: Newsreader (the name) and Inter (the links) sit at
+     * different heights in their line boxes, so centered boxes would leave the
+     * name about 1px high. The 2.5rem links are the tallest items and fill the
+     * bar, which keeps the row vertically centered.
+     */
+    align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
     width: min(100%, calc(var(--measure) + 2rem));
