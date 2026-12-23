@@ -42,7 +42,7 @@ export const ui = {
     /** Followed by his name. Must contain the label above (WCAG 2.5.3). */
     emailTo: { en: 'Email', pt: 'Enviar e-mail para', es: 'Enviar un correo a' },
     about: { en: 'About', pt: 'Sobre mim', es: 'Sobre mí' },
-    work: { en: 'Current work', pt: 'Trabalho atual', es: 'Trabajo actual' },
+    work: { en: 'Current work', pt: 'Projetos atuais', es: 'Proyectos actuales' },
     selected: {
       en: 'Selected publications',
       pt: 'Publicações selecionadas',
@@ -51,7 +51,7 @@ export const ui = {
     all: { en: 'All publications', pt: 'Todas as publicações', es: 'Todas las publicaciones' },
     contact: { en: 'Contact', pt: 'Contato', es: 'Contacto' },
     addresses: { en: 'Email', pt: 'E-mail', es: 'Correo electrónico' },
-    elsewhere: { en: 'Elsewhere', pt: 'Perfis on-line', es: 'Perfiles en línea' },
+    elsewhere: { en: 'Elsewhere', pt: 'Perfis', es: 'Perfiles' },
   },
 
   publications: {
@@ -60,7 +60,7 @@ export const ui = {
     description: {
       en: 'Papers and preprints by Rodrigo Gameiro, MD, MPH, on evaluating clinical AI, bias in health data, hallucination in medical AI and AI in medical education.',
       pt: 'Artigos e preprints de Rodrigo Gameiro, MD, MPH, sobre avaliação de IA clínica, vieses em dados de saúde, alucinações em IA médica e IA na educação médica.',
-      es: 'Artículos y preprints de Rodrigo Gameiro, MD, MPH, sobre evaluación de IA clínica, sesgos en datos de salud, alucinaciones de la IA e IA en educación médica.',
+      es: 'Artículos y preprints de Rodrigo Gameiro, MD, MPH: evaluación de IA clínica, sesgos en datos de salud, alucinaciones en IA médica e IA en educación médica.',
     },
     intro: {
       en: 'Peer-reviewed papers and preprints, newest first.',
@@ -68,11 +68,11 @@ export const ui = {
       es: 'Artículos revisados por pares y preprints, del más reciente al más antiguo.',
     },
     profiles: { en: 'Publication profiles', pt: 'Perfis acadêmicos', es: 'Perfiles académicos' },
-    media: { en: 'Media', pt: 'Na mídia', es: 'En los medios' },
+    media: { en: 'Media', pt: 'Palestras e imprensa', es: 'Charlas y prensa' },
     mediaNote: {
       en: 'Selected talks and press coverage, newest first.',
-      pt: 'Seleção de palestras e de cobertura da imprensa, da mais recente à mais antiga.',
-      es: 'Selección de charlas y cobertura de prensa, de la más reciente a la más antigua.',
+      pt: 'Seleção de palestras e de notícias na imprensa, das mais recentes às mais antigas.',
+      es: 'Selección de charlas y noticias de prensa, de las más recientes a las más antiguas.',
     },
   },
 
@@ -85,8 +85,8 @@ export const ui = {
     },
     intro: {
       en: 'The link may be out of date. Everything on this site is one step from the home page.',
-      pt: 'O link pode estar desatualizado. Tudo neste site está a um passo da página inicial.',
-      es: 'Es posible que el enlace esté desactualizado. Todo en este sitio está a un paso de la página de inicio.',
+      pt: 'O link pode estar desatualizado. Tudo neste site está a um clique da página inicial.',
+      es: 'Es posible que el enlace esté desactualizado. Todo en este sitio está a un clic de la página de inicio.',
     },
     home: {
       en: 'Go to the home page',
@@ -111,8 +111,8 @@ export const publicationSections: Record<
     },
     note: {
       en: 'Case reports and a systematic review, mostly in ophthalmology, from medical school onwards.',
-      pt: 'Relatos de caso e uma revisão sistemática, em sua maioria em oftalmologia, desde a faculdade de medicina.',
-      es: 'Casos clínicos y una revisión sistemática, en su mayoría de oftalmología, desde la carrera de medicina.',
+      pt: 'Relatos de caso e uma revisão sistemática, a maioria em oftalmologia, desde a faculdade de medicina.',
+      es: 'Casos clínicos y una revisión sistemática, en su mayoría de oftalmología, desde mis años de estudiante de Medicina.',
     },
   },
 };
@@ -132,8 +132,8 @@ export const publicationKinds: Record<Publication['kind'], Localized> = {
   },
   Preprint: { en: 'Preprint', pt: 'Preprint', es: 'Preprint' },
   'Book chapter': { en: 'Book chapter', pt: 'Capítulo de livro', es: 'Capítulo de libro' },
-  'Workshop paper': { en: 'Workshop paper', pt: 'Artigo em workshop', es: 'Artículo en workshop' },
-  'Workshop poster': { en: 'Workshop poster', pt: 'Pôster em workshop', es: 'Póster en workshop' },
+  'Workshop paper': { en: 'Workshop paper', pt: 'Artigo em workshop', es: 'Artículo de workshop' },
+  'Workshop poster': { en: 'Workshop poster', pt: 'Pôster em workshop', es: 'Póster de workshop' },
   'Case report': { en: 'Case report', pt: 'Relato de caso', es: 'Caso clínico' },
   Manuscript: { en: 'Manuscript', pt: 'Manuscrito', es: 'Manuscrito' },
 };

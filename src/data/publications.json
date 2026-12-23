@@ -43,8 +43,8 @@
     "pmid": "42340188",
     "summary": {
       "en": "Shows that chest-radiograph models can use X-ray exposure settings as a shortcut: a pneumothorax model's AUC fell from 0.94 to 0.56 when the link between exposure settings and labels was reversed.",
-      "pt": "Mostra que modelos para radiografia de tórax podem usar os parâmetros de exposição do raio X como atalho: a AUC de um modelo para pneumotórax caiu de 0,94 para 0,56 quando a relação entre os parâmetros de exposição e os rótulos foi invertida.",
-      "es": "Muestra que los modelos para radiografía de tórax pueden usar los parámetros de exposición de los rayos X como atajo: el AUC de un modelo para neumotórax cayó de 0,94 a 0,56 cuando se invirtió la relación entre los parámetros de exposición y las etiquetas."
+      "pt": "Mostra que modelos para radiografia de tórax podem usar os parâmetros de exposição dos raios X como atalho: a AUC de um modelo para pneumotórax caiu de 0,94 para 0,56 quando a relação entre os parâmetros de exposição e os rótulos foi invertida.",
+      "es": "Muestra que los modelos para radiografía de tórax pueden usar los parámetros de exposición radiográfica como atajo: el AUC de un modelo para neumotórax cayó de 0,94 a 0,56 cuando se invirtió la relación entre los parámetros de exposición y las etiquetas."
     }
   },
   {
@@ -67,7 +67,7 @@
     ],
     "summary": {
       "en": "A taxonomy and benchmark of hallucination in medical foundation models, with a survey of clinicians.",
-      "pt": "Uma taxonomia e um benchmark das alucinações em modelos fundacionais médicos, com um levantamento entre profissionais de saúde.",
+      "pt": "Uma taxonomia e um benchmark de alucinações em modelos fundacionais médicos, com um levantamento entre profissionais de saúde.",
       "es": "Una taxonomía y un benchmark de las alucinaciones en modelos fundacionales médicos, con una encuesta a clínicos."
     }
   },
@@ -87,7 +87,7 @@
     "summary": {
       "en": "A scoping review of 54 studies that organizes proposed AI competencies for medical students into seven domains, 37 competencies and 170 learning objectives.",
       "pt": "Uma revisão de escopo de 54 estudos que organiza as competências em IA propostas para estudantes de medicina em sete domínios, 37 competências e 170 objetivos de aprendizagem.",
-      "es": "Una revisión de alcance de 54 estudios que organiza las competencias en IA propuestas para estudiantes de medicina en siete dominios, 37 competencias y 170 objetivos de aprendizaje."
+      "es": "Una revisión de alcance de 54 estudios que organiza las competencias en IA propuestas para estudiantes de Medicina en 7 dominios, 37 competencias y 170 objetivos de aprendizaje."
     }
   },
   {
@@ -123,8 +123,8 @@
     "doi": "10.1007/978-3-032-07830-8_17",
     "summary": {
       "en": "A case study of MIT Critical Data's approach to medical AI, in the outcome volume of the UN Internet Governance Forum's coalition on data and AI governance.",
-      "pt": "Um estudo de caso sobre a abordagem do MIT Critical Data à IA médica, no livro de resultados da coalizão sobre governança de dados e IA do Fórum de Governança da Internet da ONU.",
-      "es": "Un estudio de caso sobre el enfoque de MIT Critical Data para la IA médica, en el libro de resultados de la coalición sobre gobernanza de datos e IA del Foro de Gobernanza de Internet de la ONU."
+      "pt": "Um estudo de caso sobre a abordagem do MIT Critical Data à IA médica, no volume que reúne os resultados da coalizão sobre governança de dados e IA do Fórum de Governança da Internet da ONU.",
+      "es": "Un estudio de caso sobre el enfoque de MIT Critical Data para la IA médica, en el libro que reúne los resultados de la coalición sobre gobernanza de datos e IA del Foro para la Gobernanza de Internet de la ONU."
     }
   },
   {
@@ -141,7 +141,7 @@
     "pmid": "41430630",
     "summary": {
       "en": "How patients and non-academic partners can shape the design and oversight of LLM health chatbots.",
-      "pt": "Como pacientes e parceiros não acadêmicos podem ajudar a definir o projeto e a supervisão de chatbots de saúde baseados em LLMs.",
+      "pt": "Como pacientes e parceiros não acadêmicos podem influenciar a concepção e a supervisão de chatbots de saúde baseados em LLMs.",
       "es": "Cómo los pacientes y los colaboradores no académicos pueden ayudar a definir el diseño y la supervisión de los chatbots de salud basados en LLM."
     }
   },
@@ -187,8 +187,8 @@
     ],
     "summary": {
       "en": "Report of a red-teaming exercise that tested an academic medical center's internal generative AI tool for copyright leakage.",
-      "pt": "Relato de um exercício de red teaming que testou a ferramenta interna de IA generativa de um centro médico acadêmico em busca de vazamento de conteúdo protegido por direitos autorais.",
-      "es": "Informe de un ejercicio de red teaming que puso a prueba la herramienta interna de IA generativa de un centro médico académico en busca de filtraciones de contenido protegido por derechos de autor."
+      "pt": "Relato de um exercício de red teaming que testou se a ferramenta interna de IA generativa de um centro médico acadêmico reproduzia conteúdo protegido por direitos autorais.",
+      "es": "Informe de un ejercicio de red teaming que puso a prueba la herramienta interna de IA generativa de un centro médico académico para comprobar si reproducía contenido protegido por derechos de autor."
     }
   },
   {
@@ -205,8 +205,8 @@
     "pmid": "43197715",
     "summary": {
       "en": "An analysis of 928 studies on computer vision for chest X-rays: high-income countries accounted for 60% of first authors and 76% of dataset mentions, and low-income countries for almost none.",
-      "pt": "Uma análise de 928 estudos sobre visão computacional em radiografias de tórax: países de alta renda responderam por 60% dos primeiros autores e 76% das menções a conjuntos de dados, e países de baixa renda, por quase nada.",
-      "es": "Un análisis de 928 estudios sobre visión artificial en radiografías de tórax: los países de ingresos altos representaron el 60 % de los primeros autores y el 76 % de las menciones a conjuntos de datos, y los de ingresos bajos, casi nada."
+      "pt": "Uma análise de 928 estudos sobre visão computacional em radiografias de tórax: países de alta renda responderam por 60% dos primeiros autores e por 76% das menções a conjuntos de dados; os de baixa renda, por quase nada.",
+      "es": "Un análisis de 928 estudios sobre visión artificial en radiografías de tórax: los países de ingresos altos concentraron el 60 % de los primeros autores y el 76 % de las menciones a conjuntos de datos, y los de ingresos bajos apenas aparecieron."
     }
   },
   {
@@ -221,7 +221,7 @@
     "summary": {
       "en": "A platform for investigating failures of deployed clinical AI.",
       "pt": "Uma plataforma para investigar falhas de IA clínica já em uso.",
-      "es": "Una plataforma para investigar fallos de la IA clínica ya en uso."
+      "es": "Una plataforma para investigar fallas de la IA clínica ya en uso."
     }
   },
   {
