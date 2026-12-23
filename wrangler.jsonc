@@ -19,7 +19,8 @@
     "directory": "./dist",
     // How the Worker reaches the files in dist/ (env.ASSETS).
     "binding": "ASSETS",
-    // Unknown paths get dist/404.html with a real 404 status.
+    // Unknown paths get the nearest 404.html (/pt/ and /es/ have their own) with a
+    // real 404 status.
     "not_found_handling": "404-page",
     // /publications redirects to /publications/ (a 307; public/_redirects makes
     // it a 301), matching trailingSlash: 'always'.

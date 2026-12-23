@@ -2,7 +2,7 @@
 # Each page lives at a URL ending in "/" (trailingSlash: 'always'). Cloudflare's
 # automatic redirect from the slash-less form is a 307 (temporary); these make it
 # a 301, so search engines treat the slash form as the only address. Add a line
-# here for every new page.
+# here for every new page, in each language.
 /publications /publications/ 301
 /pt /pt/ 301
 /pt/publicacoes /pt/publicacoes/ 301
