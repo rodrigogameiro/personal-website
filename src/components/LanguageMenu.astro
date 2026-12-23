@@ -1,0 +1,198 @@
+---
+/**
+ * The language button in the navigation bar and the menu it opens: this page in
+ * each language and, on phones, the light/dark switch, which has no room in the
+ * bar there. The browser opens and closes the menu (popover), without a script.
+ */
+import Icon from './Icon.astro';
+import { languages, localeOf, locales, pageAt, routes, translator } from '../i18n/locales';
+import { ui } from '../i18n/ui';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
+
+// The 404 page has no other versions, so its menu leads to the home pages.
+const page = pageAt(Astro.url.pathname) ?? 'home';
+
+// By their own names, in alphabetical order, so the order favors none of them.
+const options = locales
+  .map((each) => ({ locale: each, ...languages[each], href: routes[page][each] }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+
+<div class="language">
+  <button
+    type="button"
+    class="nav-button"
+    popovertarget="language-menu"
+    aria-label={t(ui.nav.language)}
+  >
+    <Icon name="globe" size={18} />
+  </button>
+  <div class="menu" id="language-menu" popover>
+    <ul class="menu-languages">
+      {options.map((option) => (
+        <li>
+          <a
+            class="menu-item"
+            href={option.href}
+            hreflang={option.locale}
+            lang={option.lang}
+            aria-current={option.locale === locale ? 'true' : undefined}
+          >
+            <span class="menu-icon">
+              {option.locale === locale && <Icon name="check" size={16} />}
+            </span>
+            {option.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {/* Wired up by the theme script, like the switch in the bar (see Header). */}
+    <div class="menu-theme">
+      <button type="button" class="menu-item" role="switch" aria-checked="false" data-theme-switch>
+        <span class="menu-icon">
+          <Icon name="moon" size={16} />
+        </span>
+        {t(ui.nav.darkMode)}
+        <span class="toggle" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* A browser without popovers would show the menu all the time: no button there. */
+  .language {
+    display: none;
+  }
+
+  @supports selector(:popover-open) {
+    .language {
+      display: block;
+    }
+  }
+
+  /* The button stays lit while its menu is open. */
+  .nav-button:has(+ .menu:popover-open) {
+    background-color: var(--glass-hover);
+  }
+
+  /*
+   * An open popover sits above the whole page, outside the bar's layout, so it is
+   * placed under the bar's right end by hand. Solid, not glass: only the bar may
+   * blur what is behind it (see global.css).
+   */
+  .menu {
+    position: fixed;
+    inset: calc(var(--nav-top) + var(--nav-height) + 0.5rem) var(--nav-side) auto auto;
+    min-width: 11.5rem;
+    margin: 0;
+    padding: 0.375rem;
+    border: 1px solid var(--glass-stroke);
+    border-radius: 1.25rem;
+    background: var(--glass-solid);
+    box-shadow: var(--glass-shadow);
+    color: var(--fg);
+  }
+
+  .menu-languages {
+    list-style: none;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.875rem 0 0.75rem;
+    border: 0;
+    border-radius: 0.875rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+  }
+
+  .menu-item:hover {
+    background-color: var(--glass-hover);
+  }
+
+  /* Keeps the names in line, with or without a check mark. */
+  .menu-icon {
+    flex: none;
+    width: 1rem;
+    color: var(--accent);
+  }
+
+  /* Only where the bar has no switch (see Header), once the theme script has set data-theme. */
+  .menu-theme {
+    display: none;
+  }
+
+  @media (max-width: 34rem) {
+    :global(:root[data-theme]) .menu-theme {
+      display: block;
+      margin-top: 0.375rem;
+      padding-top: 0.375rem;
+      border-top: 1px solid var(--hairline);
+    }
+  }
+
+  .menu-theme .menu-icon {
+    color: inherit;
+  }
+
+  .toggle {
+    flex: none;
+    width: 2.25rem;
+    margin-left: auto;
+    padding: 0.1875rem;
+    border-radius: var(--radius-pill);
+    background: var(--muted);
+  }
+
+  .toggle::before {
+    content: '';
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--glass-solid);
+  }
+
+  [aria-checked='true'] .toggle {
+    background: var(--accent);
+  }
+
+  [aria-checked='true'] .toggle::before {
+    translate: 0.875rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toggle::before {
+      transition: translate 200ms var(--ease-out);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .menu {
+      border-color: currentColor;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .toggle {
+      border: 1px solid ButtonText;
+    }
+    .toggle::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+</style>
