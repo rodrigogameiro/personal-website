@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -89,6 +89,11 @@ describe('compare', () => {
     });
   });
 
+  test('a title that names no language is in English', () => {
+    const papers = [{ id: 'a', titleTranslation: { pt: 'Um estudo', es: 'Un estudio' } }];
+    assert.deepEqual(changes({ papers }, { papers }), nothing);
+  });
+
   test('a text that moved in its list and changed in one language is behind in the others', () => {
     const first = text('One.', 'Um.', 'Uno.');
     const added = text('New.', 'Novo.', 'Nuevo.');
@@ -130,14 +135,16 @@ describe('the command', () => {
   const write = (file, content) => writeFileSync(path.join(site, file), content);
   const writeTitle = (value) =>
     write('src/i18n/ui.ts', `export const ui: object = { title: ${JSON.stringify(value)} };\n`);
-  const run = (...args) => {
-    const script = fileURLToPath(new URL('./translations.mjs', import.meta.url));
-    const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], {
+  const script = fileURLToPath(new URL('./translations.mjs', import.meta.url));
+  const start = (command, args, options) => {
+    const { status, stdout, stderr } = spawnSync(command, args, {
       cwd: site,
       encoding: 'utf8',
+      ...options,
     });
     return { status, output: stdout + stderr };
   };
+  const run = (...args) => start(process.execPath, [script, ...args]);
   const saved = () => readFileSync(path.join(site, 'src/i18n/translations.lock.json'), 'utf8');
 
   beforeEach(() => {
@@ -177,6 +184,18 @@ describe('the command', () => {
     assert.equal(run('--check').status, 0);
   });
 
+  test('the command it suggests works as printed, for a name with a space too', () => {
+    const kinds = (en) => write('src/data/kinds.json', JSON.stringify({ 'Invited talk': en }));
+    kinds(text('Invited talk', 'Palestra convidada', 'Ponencia invitada'));
+    run();
+    kinds(text('Talk', 'Palestra convidada', 'Ponencia invitada'));
+    writeTitle({ ...title, en: 'Papers' });
+    const [, args] = run('--check').output.match(/npm run translations -- (--confirm .+)$/m);
+    const shell = start(`"${process.execPath}" "${script}" ${args}`, [], { shell: true });
+    assert.equal(shell.status, 0, shell.output);
+    assert.equal(run('--check').status, 0);
+  });
+
   test('confirming one text does not let another through', () => {
     run();
     writeTitle({ ...title, en: 'Papers' });
@@ -196,6 +215,24 @@ describe('the command', () => {
     writeTitle({ en: 'Papers' });
     assert.equal(run('--confirm', 'ui.title').status, 1);
     assert.equal(run('--check').status, 1);
+  });
+
+  test('reads the data in subfolders, and nothing but data', () => {
+    write('src/data/.DS_Store', '\0\0\0\u0001Bud1');
+    write('src/data/README.md', '# Data');
+    mkdirSync(path.join(site, 'src/data/talks'));
+    write('src/data/talks/2026.json', JSON.stringify([{ id: 'b', place: title }]));
+    assert.equal(run().status, 0);
+    write('src/data/talks/2026.json', JSON.stringify([{ id: 'b', place: { ...title, en: 'X' } }]));
+    const attempt = run('--check');
+    assert.equal(attempt.status, 1);
+    assert.match(attempt.output, /\(src\/data\/talks\/2026\.json\)/);
+  });
+
+  test('runs, instead of passing without a word, when it is started through a link', () => {
+    const link = path.join(site, 'link.mjs');
+    symlinkSync(script, link);
+    assert.equal(start(process.execPath, [link, '--check']).status, 1);
   });
 
   test('refuses an option it does not know', () => {
