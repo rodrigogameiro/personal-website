@@ -42,9 +42,9 @@ export const ui = {
     /** Followed by his name. Must contain the label above (WCAG 2.5.3). */
     emailTo: { en: 'Email', pt: 'Enviar e-mail para', es: 'Enviar un correo a' },
     about: { en: 'About', pt: 'Sobre mim', es: 'Sobre mí' },
-    work: { en: 'Current work', pt: 'Projetos atuais', es: 'Proyectos actuales' },
+    work: { en: 'Current Work', pt: 'Projetos atuais', es: 'Proyectos actuales' },
     selected: {
-      en: 'Selected publications',
+      en: 'Selected Publications',
       pt: 'Publicações selecionadas',
       es: 'Publicaciones seleccionadas',
     },
@@ -102,10 +102,10 @@ export const publicationSections: Record<
   { title: Localized; note?: Localized }
 > = {
   'clinical-ai': { title: { en: 'Clinical AI', pt: 'IA clínica', es: 'IA clínica' } },
-  'under-review': { title: { en: 'Under review', pt: 'Em avaliação', es: 'En revisión' } },
+  'under-review': { title: { en: 'Under Review', pt: 'Em avaliação', es: 'En revisión' } },
   clinical: {
     title: {
-      en: 'Clinical case reports and reviews',
+      en: 'Clinical Case Reports and Reviews',
       pt: 'Relatos de caso e revisões clínicas',
       es: 'Casos clínicos y revisiones',
     },
