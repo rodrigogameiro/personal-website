@@ -26,8 +26,8 @@ export const workThemes: readonly WorkTheme[] = [
     id: 'clinical-decision-support',
     title: {
       en: 'Clinical Decision Support',
-      pt: 'Apoio à decisão clínica',
-      es: 'Apoyo a la decisión clínica',
+      pt: 'Apoio à Decisão Clínica',
+      es: 'Apoyo a la Decisión Clínica',
     },
     icon: 'pulse',
     tone: 'blue',
@@ -53,8 +53,8 @@ export const workThemes: readonly WorkTheme[] = [
         id: 'ai-devices-fda',
         title: {
           en: 'Regulation of AI Medical Devices',
-          pt: 'Regulação de dispositivos médicos com IA',
-          es: 'Regulación de dispositivos médicos con IA',
+          pt: 'Regulação de Dispositivos Médicos com IA',
+          es: 'Regulación de Dispositivos Médicos con IA',
         },
         body: {
           en: 'I trace how AI-enabled medical devices are cleared for the US market, and what those clearances rest on.',
@@ -66,8 +66,8 @@ export const workThemes: readonly WorkTheme[] = [
         id: 'ai-drivers-license',
         title: {
           en: 'A Driver’s License for AI',
-          pt: 'Uma carteira de motorista para a IA',
-          es: 'Una licencia de conducir para la IA',
+          pt: 'Uma Carteira de Motorista para a IA',
+          es: 'Una Licencia de Conducir para la IA',
         },
         body: {
           en: 'I explore whether licensing AI, much as we license drivers, is a workable way to regulate it.',
@@ -81,8 +81,8 @@ export const workThemes: readonly WorkTheme[] = [
     id: 'human-ai-interaction',
     title: {
       en: 'Human-AI Interaction',
-      pt: 'Interação humano-IA',
-      es: 'Interacción humano-IA',
+      pt: 'Interação Humano-IA',
+      es: 'Interacción Humano-IA',
     },
     icon: 'human-ai',
     tone: 'teal',
@@ -91,8 +91,8 @@ export const workThemes: readonly WorkTheme[] = [
         id: 'ai-recommendation-timing',
         title: {
           en: 'The Effect of AI on Decision Making',
-          pt: 'O efeito da IA na tomada de decisão',
-          es: 'El efecto de la IA en la toma de decisiones',
+          pt: 'O Efeito da IA na Tomada de Decisão',
+          es: 'El Efecto de la IA en la Toma de Decisiones',
         },
         body: {
           en: 'I study how the timing of an AI recommendation changes people’s reliance on it.',
