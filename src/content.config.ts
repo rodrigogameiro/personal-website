@@ -21,7 +21,10 @@ const localized = z.strictObject({
 const workSite = z.enum(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Central']);
 
 /** "Chicago, IL" reads the same in every language. Any other place is a text in each of them. */
-const place = z.union([z.string().regex(/^[^,]+, [A-Z]{2}$/), localized]);
+const place = z.union([
+  z.string().regex(/^[^,]+, [A-Z]{2}$/, 'Write "City, ST", or the place in every language'),
+  localized,
+]);
 
 const publications = defineCollection({
   loader: file('src/data/publications.json'),
