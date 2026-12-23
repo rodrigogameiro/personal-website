@@ -77,9 +77,12 @@
  * The theme script in BaseLayout sets data-theme on <html> (the saved choice
  * from the switch, else the system setting). Without JavaScript, the system
  * setting applies through color-scheme: light dark above.
+ *
+ * "only" is for browsers that darken light pages by themselves (Safari's
+ * Adaptive Dark Mode, Chrome's Auto Dark Theme): this page stays light.
  */
 :root[data-theme='light'] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 :root[data-theme='dark'] {
