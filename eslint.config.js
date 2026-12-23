@@ -22,6 +22,9 @@ const gitInfoExcludes = (() => {
 /** Attributes that people read or hear, on elements and on the site's own components. */
 const textAttribute =
   'JSXAttribute[name.name=/^(alt|title|description|label|aria-label|placeholder)$/]';
+/** A value shown inside an element, such as {name}, or either result of a choice there. */
+const shown = 'JSXElement > JSXExpressionContainer';
+const chosen = `${shown} > :matches(ConditionalExpression, LogicalExpression)`;
 
 export default defineConfig([
   // Build output, generated types, Wrangler's local state, and paths in .git/info/exclude.
@@ -46,8 +49,10 @@ export default defineConfig([
         'error',
         ...[
           'JSXText[value=/\\p{L}{2}/u]',
-          `${textAttribute} Literal[value=/\\p{L}{2}/u]`,
-          `${textAttribute} TemplateElement[value.raw=/\\p{L}{2}/u]`,
+          ...[`${textAttribute} `, `${shown} > `, `${chosen} > `].flatMap((place) => [
+            `${place}Literal[value=/\\p{L}{2}/u]`,
+            `${place}TemplateLiteral > TemplateElement[value.raw=/\\p{L}{2}/u]`,
+          ]),
         ].map((selector) => ({
           selector,
           message: 'This text needs its translations: put it in src/i18n/ui.ts or src/data/.',

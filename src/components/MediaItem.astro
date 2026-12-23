@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Sep from './Sep.astro';
-import { localeOf, translator } from '../i18n/locales';
+import { localeOf, nameOrText, translator } from '../i18n/locales';
 import { mediaKinds } from '../i18n/ui';
 import type { MediaItem } from '../lib/media';
 import { formatMonthYear } from '../lib/site';
@@ -32,7 +32,7 @@ const titleLang = locale === 'en' ? undefined : 'en';
     {item.location && (
       <>
         <Sep />
-        <span>{t(item.location)}</span>
+        <span>{nameOrText(item.location, locale)}</span>
       </>
     )}
     <Sep />

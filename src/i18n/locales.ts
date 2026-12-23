@@ -50,11 +50,16 @@ export function localeOf(current: string | undefined): Locale {
   return locale;
 }
 
-/**
- * Picks the text in one language. A plain string is a name that is the same in
- * all of them, such as "arXiv".
- */
+/** Picks a text in one language. */
 export const translator =
   (locale: Locale) =>
-  (text: string | Localized): string =>
-    typeof text === 'string' ? text : text[locale];
+  (text: Localized): string =>
+    text[locale];
+
+/**
+ * The same, where a name can stand in place of a text: "arXiv" and "Chicago, IL"
+ * read alike in every language. The types and schemas of such a value say which
+ * names it takes, so no English text passes for one.
+ */
+export const nameOrText = (value: string | Localized, locale: Locale): string =>
+  typeof value === 'string' ? value : value[locale];

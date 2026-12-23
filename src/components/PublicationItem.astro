@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Sep from './Sep.astro';
-import { localeOf, translator } from '../i18n/locales';
+import { localeOf, nameOrText, translator } from '../i18n/locales';
 import { publicationKinds } from '../i18n/ui';
 import { doiUrl, primaryUrl, pubmedUrl, type Publication } from '../lib/publications';
 
@@ -63,7 +63,7 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
     <span class="tag">{t(publicationKinds[pub.kind])}</span>
     {links.map((link) => (
       <a class="pub-link" href={link.url}>
-        {t(link.label)}
+        {nameOrText(link.label, locale)}
         <Icon name="arrow-up-right" size={12} />
       </a>
     ))}
