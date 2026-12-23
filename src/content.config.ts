@@ -17,8 +17,11 @@ const localized = z.strictObject({
   es: z.string().min(1),
 } satisfies Record<Locale, z.ZodType>);
 
-/** A name that is the same in every language, or a text in each of them. */
-const nameOrText = z.union([z.string(), localized]);
+/** Sites with a copy of the same work. Their names are the same in every language. */
+const workSite = z.enum(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Central']);
+
+/** "Chicago, IL" reads the same in every language. Any other place is a text in each of them. */
+const place = z.union([z.string().regex(/^[^,]+, [A-Z]{2}$/), localized]);
 
 const publications = defineCollection({
   loader: file('src/data/publications.json'),
@@ -56,7 +59,9 @@ const publications = defineCollection({
         .regex(/^10\.\d{4,9}\/\S+$/)
         .optional(),
       pmid: z.string().regex(/^\d+$/).optional(),
-      links: z.array(z.strictObject({ label: nameOrText, url: z.url() })).optional(),
+      links: z
+        .array(z.strictObject({ label: z.union([workSite, localized]), url: z.url() }))
+        .optional(),
       summary: localized.optional(),
     })
     .refine(
@@ -82,13 +87,13 @@ const media = defineCollection({
     talkTitle: z.string().optional(),
     /** Who hosted the event, or the outlet that published the piece. */
     source: z.string(),
-    location: nameOrText.optional(),
+    location: place.optional(),
     /** When the talk was given or the piece published; a month is enough. */
     date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'Use YYYY-MM-DD or YYYY-MM'),
     /** The page the title links to. */
     url: z.url(),
     /** Other pages about the same talk, such as a recording. */
-    links: z.array(z.strictObject({ label: nameOrText, url: z.url() })).optional(),
+    links: z.array(z.strictObject({ label: localized, url: z.url() })).optional(),
   }),
 });
 

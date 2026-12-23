@@ -19,6 +19,10 @@ const gitInfoExcludes = (() => {
   }
 })();
 
+/** Attributes that people read or hear, on elements and on the site's own components. */
+const textAttribute =
+  'JSXAttribute[name.name=/^(alt|title|description|label|aria-label|placeholder)$/]';
+
 export default defineConfig([
   // Build output, generated types, Wrangler's local state, and paths in .git/info/exclude.
   globalIgnores([
@@ -34,6 +38,23 @@ export default defineConfig([
   astro.configs['jsx-a11y-strict'],
   // Build-time code (configs, scripts, Astro frontmatter and endpoints) runs in Node.
   { files: ['*.{js,mjs}', 'scripts/**', 'src/**'], languageOptions: { globals: globals.node } },
+  // Visible text sits next to its translations, in src/i18n/ui.ts and src/data/.
+  {
+    files: ['src/**/*.astro'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          'JSXText[value=/\\p{L}{2}/u]',
+          `${textAttribute} Literal[value=/\\p{L}{2}/u]`,
+          `${textAttribute} TemplateElement[value.raw=/\\p{L}{2}/u]`,
+        ].map((selector) => ({
+          selector,
+          message: 'This text needs its translations: put it in src/i18n/ui.ts or src/data/.',
+        })),
+      ],
+    },
+  },
   // Client scripts (inside .astro files, and the inlined ones in src/scripts) run in the browser.
   {
     files: ['src/**/*.astro/*.ts', 'src/**/*.astro/*.js', 'src/scripts/**/*.js'],
