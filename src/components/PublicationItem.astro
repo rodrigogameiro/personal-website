@@ -18,6 +18,10 @@ const links = [
   ...(pub.pmid ? [{ label: 'PubMed', url: pubmedUrl(pub.pmid) }] : []),
   ...(pub.links ?? []),
 ];
+
+// Every odd part is a page range, such as "684–701". Browsers may break a line
+// after the dash, so each range gets an element that keeps it whole.
+const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
 ---
 
 <li class="pub" id={pub.id}>
@@ -32,7 +36,14 @@ const links = [
     ) : (
       <>
         <cite>{pub.venue}</cite>
-        {pub.citation && <span class="pub-citation">, {pub.citation}</span>}
+        {pub.citation && (
+          <span class="pub-citation">
+            {', '}
+            {citationParts.map((part, i) =>
+              i % 2 === 1 ? <span class="pub-pages">{part}</span> : part,
+            )}
+          </span>
+        )}
         <Sep />
         <span>{pub.year}</span>
       </>
@@ -102,6 +113,10 @@ const links = [
   .pub-venue cite {
     color: var(--fg-soft);
     font-style: italic;
+  }
+
+  .pub-pages {
+    white-space: nowrap;
   }
 
   .pub-meta {
