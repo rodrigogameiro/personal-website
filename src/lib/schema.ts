@@ -201,6 +201,7 @@ function venueOf(pub: Publication) {
       return { publisher: { '@type': 'Organization', name: pub.venue.replace(/ preprint$/, '') } };
     case 'Book chapter':
       return { isPartOf: { '@type': 'Book', name: pub.venue } };
+    case 'Workshop paper':
     case 'Workshop poster':
       return { isPartOf: { '@type': 'CreativeWork', name: pub.venue } };
     default:

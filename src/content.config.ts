@@ -25,6 +25,7 @@ const publications = defineCollection({
       'Systematic review',
       'Preprint',
       'Book chapter',
+      'Workshop paper',
       'Workshop poster',
       'Case report',
       'Manuscript',

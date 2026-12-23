@@ -152,16 +152,18 @@
     "summary": "Report of a red-teaming exercise that tested an academic medical center's internal generative AI tool for copyright leakage."
   },
   {
-    "id": "who-leads-medical-ai-2026",
-    "title": "Who is leading medical AI? A systematic review and scientometric analysis of chest x-ray research",
-    "authors": "Vásquez-Venegas C, Chewcharat A, Kimera R, …, Gameiro R, Celi LA",
-    "kind": "Preprint",
+    "id": "cxr-authorship-provenance-2026",
+    "title": "Authorship and dataset provenance in chest-radiograph computer vision research: A scientometric analysis of the biomedical literature",
+    "authors": "Vásquez-Venegas C, Chewcharat A, Kimera R, Kurtzman N, Leite M, Link Woite N, Muppidi IJ, Muppidi RJ, Liu X, Ong EP, Pal R, Myers C, Salzman S, Patscheider JS, John TR, Rogers M, Samuel M, Santana-Guerrero JL, Yaacob S, Gameiro R, Celi LA",
+    "kind": "Journal article",
     "section": "clinical-ai",
-    "venue": "medRxiv",
-    "citation": "2026.04.02.26349884",
+    "venue": "PLOS Digital Health",
+    "citation": "5(12):e0001882",
     "year": 2026,
-    "date": "2026-04-07",
-    "doi": "10.64898/2026.04.02.26349884"
+    "date": "2026-12-16",
+    "doi": "10.1371/journal.pdig.0001882",
+    "pmid": "43197715",
+    "summary": "An analysis of 928 studies on computer vision for chest X-rays: high-income countries accounted for 60% of first authors and 76% of dataset mentions, and low-income countries for almost none."
   },
   {
     "id": "sakshi-colm-2026",
@@ -175,14 +177,23 @@
     "summary": "A platform for investigating failures of deployed clinical AI."
   },
   {
-    "id": "paint-under-review",
+    "id": "paint-mrl-2026",
     "title": "PAINT: A Framework for Multilingual Pain Representation from Medical Licensing Exams to Real-World Clinical Texts",
-    "authors": "Zhang B, Ma Y, Wu J, Han A, Yamamoto R, Gameiro RR, Placino SKV, Jaiswal N, Leite M, Pineda Moreno JA, Chaisutyakorn K, Huang C-Y, Jia Y, Yang J, Celi LA, Teodoro D",
-    "kind": "Manuscript",
-    "section": "under-review",
-    "venue": "Manuscript under review",
+    "authors": "Zhang B, Ma Y, Wu J, Chaisutyakorn K, Gameiro R, Han A, Huang C-Y, Jaiswal N, Leite M, Mora-Mau M, Pineda-Moreno J, Placino S, Yamamoto R, Jia Y, Yang J, Celi LA, Teodoro D",
+    "kind": "Workshop paper",
+    "section": "clinical-ai",
+    "venue": "Proceedings of the 6th Workshop on Multilingual Representation Learning (MRL 2026)",
+    "citation": "684–701",
     "year": 2026,
-    "date": "2026-11-01"
+    "date": "2026-10-28",
+    "doi": "10.18653/2026.mrl-1.51",
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/tinaboya/PAINT"
+      }
+    ],
+    "summary": "A framework for studying how pain is described in medical exams and clinical texts in English, Spanish, Portuguese and Japanese, with labels from large language models validated by clinicians."
   },
   {
     "id": "syphilitic-ocular-2025",
