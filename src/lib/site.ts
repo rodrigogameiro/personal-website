@@ -1,3 +1,5 @@
+import { languages, type Locale } from '../i18n/locales';
+
 /** The configured site origin (`site` in astro.config.mjs). */
 export function requireSite(site: URL | undefined): URL {
   if (!site) throw new Error('`site` must be set in astro.config.mjs');
@@ -10,9 +12,13 @@ export const absoluteUrl = (path: string, site: URL | undefined): string =>
 
 const atNoon = (isoDate: string) => new Date(`${isoDate}T12:00:00Z`);
 
-/** "November 2026" */
-export const formatMonthYear = (isoDate: string): string =>
-  atNoon(isoDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** "November 2026", "novembro de 2026" or "noviembre de 2026" */
+export const formatMonthYear = (isoDate: string, locale: Locale): string =>
+  atNoon(isoDate).toLocaleDateString(languages[locale].lang, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 
 /** 2026 */
 export const yearOf = (isoDate: string): number => atNoon(isoDate).getUTCFullYear();

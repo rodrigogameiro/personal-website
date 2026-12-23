@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import Sep from './Sep.astro';
+import { localeOf, translator } from '../i18n/locales';
+import { mediaKinds } from '../i18n/ui';
 import type { MediaItem } from '../lib/media';
 import { formatMonthYear } from '../lib/site';
 
@@ -9,29 +11,38 @@ interface Props {
 }
 
 const { item } = Astro.props;
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
+
+// Titles stay as published, so on a page in another language they say theirs.
+const titleLang = locale === 'en' ? undefined : 'en';
 ---
 
 <li class="media" id={item.id}>
-  <h3 class="media-title">
+  <h3 class="media-title" lang={titleLang}>
     <a href={item.url}>{item.title}</a>
   </h3>
-  {item.talkTitle && <p class="media-talk">“{item.talkTitle}”</p>}
+  {item.talkTitle && (
+    <p class="media-talk" lang={titleLang}>
+      “{item.talkTitle}”
+    </p>
+  )}
   <p class="media-source">
     {item.kind === 'News' ? <cite>{item.source}</cite> : <span>{item.source}</span>}
     {item.location && (
       <>
         <Sep />
-        <span>{item.location}</span>
+        <span>{t(item.location)}</span>
       </>
     )}
     <Sep />
-    <time datetime={item.date}>{formatMonthYear(item.date)}</time>
+    <time datetime={item.date}>{formatMonthYear(item.date, locale)}</time>
   </p>
   <p class="media-meta">
-    <span class="tag">{item.kind}</span>
+    <span class="tag">{t(mediaKinds[item.kind])}</span>
     {item.links?.map((link) => (
       <a class="media-link" href={link.url}>
-        {link.label}
+        {t(link.label)}
         <Icon name="arrow-up-right" size={12} />
       </a>
     ))}

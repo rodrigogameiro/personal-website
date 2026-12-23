@@ -5,6 +5,8 @@ import themeScript from '../scripts/theme.js?raw';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { person, profiles } from '../data/profile';
+import { languages, localeOf, translator } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import { absoluteUrl } from '../lib/site';
 import { siteConfig } from '../site.config';
 import '../styles/global.css';
@@ -21,6 +23,8 @@ interface Props {
 }
 
 const { title, description, ogType = 'website', schema, noindex = false } = Astro.props;
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
 
 // A page that must not be indexed (the 404 page) gets no canonical URL.
 const canonical = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site);
@@ -32,7 +36,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).d
 ---
 
 <!doctype html>
-<html lang={siteConfig.lang}>
+<html lang={languages[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -58,14 +62,14 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).d
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteConfig.name} />
-    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:locale" content={languages[locale].og} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Portrait of ${person.name}`} />
+    <meta property="og:image:alt" content={`${t(ui.portraitOf)} ${person.name}`} />
     {ogType === 'profile' && (
       <>
         <meta property="profile:first_name" content={person.givenName} />
@@ -84,7 +88,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).d
   </head>
   <body>
     <a class="skip-link" href="#main">
-      Skip to content
+      {t(ui.skipToContent)}
     </a>
     <div class="ambient" aria-hidden="true"></div>
     <Header />

@@ -4,8 +4,6 @@
 export const siteConfig = {
   /** Shown in titles after a separator, and used by Google as the site name. */
   name: 'Rodrigo Gameiro',
-  locale: 'en_US',
-  lang: 'en',
   /** First publication of the site (ISO 8601). */
   dateCreated: '2026-11-25',
   /**

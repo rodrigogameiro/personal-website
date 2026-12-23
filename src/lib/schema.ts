@@ -7,8 +7,14 @@
  * each published work, with the Person among its authors, and each media page
  * (about a talk, or a press piece) that mentions him. Every fact marked up is
  * shown on the page that carries it. The graph has no contact details.
+ *
+ * Each language has its own page nodes and texts, but the website, the Person,
+ * the organizations and the works keep one @id in all of them, so search
+ * engines see one person and one list of works, not three.
  */
 import { person, profiles, bio } from '../data/profile';
+import { languages, locales, routes, translator, type Locale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import type { MediaItem } from './media';
 import { doiUrl, isSelfAuthor, primaryUrl, pubmedUrl, type Publication } from './publications';
 import { siteConfig } from '../site.config';
@@ -22,7 +28,6 @@ export interface ImageRef {
 const ids = (base: string) => ({
   website: `${base}#website`,
   person: `${base}#person`,
-  profilePage: `${base}#profilepage`,
   headshot: `${base}#headshot`,
   hms: `${base}#org-hms`,
   dbmi: `${base}#org-dbmi`,
@@ -75,10 +80,21 @@ function bostonMidnight(date: string): string {
   return `${date}T00:00:00${offset}`;
 }
 
-/** Full graph for the home page. */
-export function homeGraph(opts: { base: string; pageTitle: string; images: ImageRef[] }) {
-  const { base, pageTitle, images } = opts;
+/** A work or media entry has one @id: its place on the English publications page. */
+const entryId = (base: string, id: string) => `${new URL(routes.publications.en, base).href}#${id}`;
+
+/** Full graph for the home page. `base` is the site's address, `url` the page's. */
+export function homeGraph(opts: {
+  base: string;
+  url: string;
+  pageTitle: string;
+  images: ImageRef[];
+  locale: Locale;
+}) {
+  const { base, url, pageTitle, images, locale } = opts;
+  const t = translator(locale);
   const id = ids(base);
+  const profilePage = `${url}#profilepage`;
   const [primary, ...others] = images;
 
   return {
@@ -90,16 +106,16 @@ export function homeGraph(opts: { base: string; pageTitle: string; images: Image
         url: base,
         name: siteConfig.name,
         alternateName: person.alternateNames,
-        inLanguage: siteConfig.lang,
+        inLanguage: locales.map((each) => languages[each].lang),
         publisher: { '@id': id.person },
       },
       {
         '@type': 'ProfilePage',
-        '@id': id.profilePage,
-        url: base,
+        '@id': profilePage,
+        url,
         name: pageTitle,
         isPartOf: { '@id': id.website },
-        inLanguage: siteConfig.lang,
+        inLanguage: languages[locale].lang,
         dateCreated: bostonMidnight(siteConfig.dateCreated),
         dateModified: bostonMidnight(siteConfig.dateModified),
         mainEntity: { '@id': id.person },
@@ -113,10 +129,10 @@ export function homeGraph(opts: { base: string; pageTitle: string; images: Image
         familyName: person.familyName,
         alternateName: person.alternateNames,
         honorificSuffix: person.credentials,
-        jobTitle: person.jobTitle,
-        description: bio.description,
+        jobTitle: t(person.jobTitle),
+        description: t(bio.description),
         url: base,
-        mainEntityOfPage: { '@id': id.profilePage },
+        mainEntityOfPage: { '@id': profilePage },
         image: [
           ...(primary
             ? [
@@ -135,7 +151,7 @@ export function homeGraph(opts: { base: string; pageTitle: string; images: Image
         worksFor: { '@id': id.hms },
         affiliation: { '@id': id.dbmi },
         alumniOf: { '@id': id.hsph },
-        knowsAbout: person.knowsAbout,
+        knowsAbout: person.knowsAbout.map(t),
         identifier: {
           '@type': 'PropertyValue',
           propertyID: 'ORCID',
@@ -155,13 +171,23 @@ export function pageGraph(opts: {
   url: string;
   pageTitle: string;
   description: string;
+  locale: Locale;
   type?: 'WebPage' | 'CollectionPage';
   /** What the page mainly presents, such as the list of publications. */
   mainEntity?: object;
   /** Further nodes for the graph, such as the media list. */
   nodes?: object[];
 }) {
-  const { base, url, pageTitle, description, type = 'WebPage', mainEntity, nodes = [] } = opts;
+  const {
+    base,
+    url,
+    pageTitle,
+    description,
+    locale,
+    type = 'WebPage',
+    mainEntity,
+    nodes = [],
+  } = opts;
   const id = ids(base);
   return {
     '@context': 'https://schema.org',
@@ -172,7 +198,7 @@ export function pageGraph(opts: {
         url,
         name: pageTitle,
         description,
-        inLanguage: siteConfig.lang,
+        inLanguage: languages[locale].lang,
         isPartOf: { '@id': id.website },
         about: { '@id': id.person },
         ...(mainEntity ? { mainEntity } : {}),
@@ -210,7 +236,7 @@ function venueOf(pub: Publication) {
 }
 
 /** Links that identify the same work elsewhere (not related resources). */
-const IDENTIFYING_LINKS = new Set(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Central']);
+const IDENTIFYING_LINKS = new Set<unknown>(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Central']);
 
 /**
  * The published works shown on the publications page, in page order, as an
@@ -218,14 +244,16 @@ const IDENTIFYING_LINKS = new Set(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Centra
  * point to the Person node, so search engines can tie each paper (by DOI and
  * PubMed ID) to this site. Manuscripts under review are left out.
  */
-export function publicationList(pubs: Publication[], opts: { base: string; pageUrl: string }) {
-  const id = ids(opts.base);
+export function publicationList(pubs: Publication[], opts: { base: string; locale: Locale }) {
+  const { base, locale } = opts;
+  const id = ids(base);
   const works = pubs.filter((pub) => pub.kind !== 'Manuscript');
   return {
     '@type': 'ItemList',
     numberOfItems: works.length,
     itemListElement: works.map((pub, index) => {
       const url = primaryUrl(pub);
+      const titleTranslation = pub.titleTranslation?.[locale];
       const sameAs = [
         ...(pub.pmid ? [pubmedUrl(pub.pmid)] : []),
         ...(pub.links ?? [])
@@ -237,9 +265,9 @@ export function publicationList(pubs: Publication[], opts: { base: string; pageU
         position: index + 1,
         item: {
           '@type': pub.kind === 'Book chapter' ? 'Chapter' : 'ScholarlyArticle',
-          '@id': `${opts.pageUrl}#${pub.id}`,
+          '@id': entryId(base, pub.id),
           name: pub.title,
-          ...(pub.titleTranslation ? { alternativeHeadline: pub.titleTranslation } : {}),
+          ...(titleTranslation ? { alternativeHeadline: titleTranslation } : {}),
           author: pub.authors
             .split(', ')
             .filter((name) => !/^et al\.?$/.test(name))
@@ -247,7 +275,7 @@ export function publicationList(pubs: Publication[], opts: { base: string; pageU
               isSelfAuthor(name) ? { '@id': id.person } : { '@type': 'Person', name },
             ),
           datePublished: pub.date,
-          inLanguage: pub.language ?? siteConfig.lang,
+          inLanguage: pub.language ?? 'en',
           ...venueOf(pub),
           ...(url ? { url } : {}),
           ...(sameAs.length > 0 ? { sameAs } : {}),
@@ -261,7 +289,7 @@ export function publicationList(pubs: Publication[], opts: { base: string; pageU
                 },
               }
             : {}),
-          ...(pub.summary ? { description: pub.summary } : {}),
+          ...(pub.summary ? { description: pub.summary[locale] } : {}),
         },
       };
     }),
@@ -275,12 +303,16 @@ export function publicationList(pubs: Publication[], opts: { base: string; pageU
  * as Event: Google's Event guidelines allow it only on a page about a single
  * event that the public can attend.
  */
-export function mediaList(items: MediaItem[], opts: { base: string; pageUrl: string }) {
-  const id = ids(opts.base);
+export function mediaList(
+  items: MediaItem[],
+  opts: { base: string; pageUrl: string; locale: Locale },
+) {
+  const { base, pageUrl, locale } = opts;
+  const id = ids(base);
   return {
     '@type': 'ItemList',
-    '@id': `${opts.pageUrl}#media`,
-    name: 'Media',
+    '@id': `${pageUrl}#media`,
+    name: ui.publications.media[locale],
     numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
@@ -289,7 +321,7 @@ export function mediaList(items: MediaItem[], opts: { base: string; pageUrl: str
         item.kind === 'News'
           ? {
               '@type': 'NewsArticle',
-              '@id': `${opts.pageUrl}#${item.id}`,
+              '@id': entryId(base, item.id),
               headline: item.title,
               url: item.url,
               datePublished: item.date,
@@ -298,7 +330,7 @@ export function mediaList(items: MediaItem[], opts: { base: string; pageUrl: str
             }
           : {
               '@type': 'WebPage',
-              '@id': `${opts.pageUrl}#${item.id}`,
+              '@id': entryId(base, item.id),
               name: item.title,
               url: item.url,
               mentions: { '@id': id.person },
