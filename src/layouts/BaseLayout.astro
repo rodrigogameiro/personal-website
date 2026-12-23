@@ -5,7 +5,15 @@ import themeScript from '../scripts/theme.js?raw';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { person, profiles } from '../data/profile';
-import { languages, localeOf, translator } from '../i18n/locales';
+import {
+  defaultLocale,
+  languages,
+  localeOf,
+  locales,
+  pageAt,
+  routes,
+  translator,
+} from '../i18n/locales';
 import { ui } from '../i18n/ui';
 import { absoluteUrl } from '../lib/site';
 import { siteConfig } from '../site.config';
@@ -28,6 +36,19 @@ const t = translator(locale);
 
 // A page that must not be indexed (the 404 page) gets no canonical URL.
 const canonical = noindex ? undefined : absoluteUrl(Astro.url.pathname, Astro.site);
+
+// Search engines need the address of this page in every language, itself included.
+const page = pageAt(Astro.url.pathname);
+if (!page && !noindex) {
+  throw new Error(`Add ${Astro.url.pathname} to the routes in src/i18n/locales.ts`);
+}
+const alternates = page
+  ? [
+      ...locales.map((each) => ({ hreflang: each, path: routes[page][each] })),
+      // For readers of any other language.
+      { hreflang: 'x-default', path: routes[page][defaultLocale] },
+    ]
+  : [];
 const ogImage = absoluteUrl('/og.jpg', Astro.site);
 
 // The theme script is inlined so it runs before the first paint. Astro's CSP does
@@ -43,6 +64,9 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).d
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map(({ hreflang, path }) => (
+      <link rel="alternate" hreflang={hreflang} href={absoluteUrl(path, Astro.site)} />
+    ))}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={person.name} />
     <meta name="color-scheme" content="light dark" />
@@ -63,6 +87,10 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(themeScript).d
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content={languages[locale].og} />
+    {page &&
+      locales
+        .filter((each) => each !== locale)
+        .map((each) => <meta property="og:locale:alternate" content={languages[each].og} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}

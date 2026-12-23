@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "autodiscoverUrlBlocklist": ["/404.html"],
+      "autodiscoverUrlBlocklist": ["/404.html", "/pt/404.html", "/es/404.html"],
       "numberOfRuns": 1,
       "settings": { "preset": "desktop" }
     },
