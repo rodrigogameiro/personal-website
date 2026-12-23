@@ -54,6 +54,8 @@
   // Another tab changed the theme, or this page came back from the back/forward cache.
   addEventListener('storage', (event) => event.key === 'theme' && reload());
   addEventListener('pageshow', (event) => event.persisted && reload());
+  // That cache keeps the page as it was left, so the language menu closes on the way out.
+  addEventListener('pagehide', () => document.getElementById('language-menu')?.hidePopover?.());
 
   document.addEventListener('click', (event) => {
     const target = event.target;

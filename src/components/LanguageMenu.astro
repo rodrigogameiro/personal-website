@@ -88,6 +88,8 @@ const options = locales
     position: fixed;
     inset: calc(var(--nav-top) + var(--nav-height) + 0.5rem) var(--nav-side) auto auto;
     min-width: 11.5rem;
+    /* Down to the end of a very short window (a page zoomed in a lot), where it scrolls. */
+    max-height: calc(100dvh - var(--nav-top) - var(--nav-height) - 1.25rem);
     margin: 0;
     padding: 0.375rem;
     border: 1px solid var(--glass-stroke);
