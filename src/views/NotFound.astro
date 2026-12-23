@@ -12,7 +12,7 @@ const t = translator(locale);
 
 <BaseLayout
   title={`${t(ui.notFound.title)} · ${person.name}`}
-  description={`${t(ui.notFound.heading)}.`}
+  description={t(ui.notFound.intro)}
   noindex
 >
   <div class="not-found">

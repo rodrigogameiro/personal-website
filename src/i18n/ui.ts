@@ -36,21 +36,21 @@ export const ui = {
 
   home: {
     /** In the page title, between his name and his institution. */
-    field: { en: 'Clinical AI', pt: 'IA clínica', es: 'IA clínica' },
+    field: { en: 'Clinical AI', pt: 'IA Clínica', es: 'IA Clínica' },
     links: { en: 'Contact and profiles', pt: 'Contato e perfis', es: 'Contacto y perfiles' },
     email: { en: 'Email', pt: 'E-mail', es: 'Correo' },
     /** Followed by his name. Must contain the label above (WCAG 2.5.3). */
     emailTo: { en: 'Email', pt: 'Enviar e-mail para', es: 'Enviar un correo a' },
-    about: { en: 'About', pt: 'Sobre mim', es: 'Sobre mí' },
-    work: { en: 'Current Work', pt: 'Projetos atuais', es: 'Proyectos actuales' },
+    about: { en: 'About', pt: 'Sobre Mim', es: 'Sobre Mí' },
+    work: { en: 'Current Work', pt: 'Projetos Atuais', es: 'Proyectos Actuales' },
     selected: {
       en: 'Selected Publications',
-      pt: 'Publicações selecionadas',
-      es: 'Publicaciones seleccionadas',
+      pt: 'Publicações Selecionadas',
+      es: 'Publicaciones Seleccionadas',
     },
     all: { en: 'All publications', pt: 'Todas as publicações', es: 'Todas las publicaciones' },
     contact: { en: 'Contact', pt: 'Contato', es: 'Contacto' },
-    addresses: { en: 'Email', pt: 'E-mail', es: 'Correo electrónico' },
+    addresses: { en: 'Email', pt: 'E-mail', es: 'Correo Electrónico' },
     elsewhere: { en: 'Elsewhere', pt: 'Perfis', es: 'Perfiles' },
   },
 
@@ -68,7 +68,7 @@ export const ui = {
       es: 'Artículos revisados por pares y preprints, del más reciente al más antiguo.',
     },
     profiles: { en: 'Publication profiles', pt: 'Perfis acadêmicos', es: 'Perfiles académicos' },
-    media: { en: 'Media', pt: 'Palestras e imprensa', es: 'Charlas y prensa' },
+    media: { en: 'Media', pt: 'Palestras e Imprensa', es: 'Charlas y Prensa' },
     mediaNote: {
       en: 'Selected talks and press coverage, newest first.',
       pt: 'Seleção de palestras e de notícias na imprensa, das mais recentes às mais antigas.',
@@ -77,11 +77,11 @@ export const ui = {
   },
 
   notFound: {
-    title: { en: 'Page not found', pt: 'Página não encontrada', es: 'Página no encontrada' },
+    title: { en: 'Page Not Found', pt: 'Página Não Encontrada', es: 'Página No Encontrada' },
     heading: {
-      en: 'This page does not exist',
-      pt: 'Esta página não existe',
-      es: 'Esta página no existe',
+      en: 'This Page Does Not Exist',
+      pt: 'Esta Página Não Existe',
+      es: 'Esta Página No Existe',
     },
     intro: {
       en: 'The link may be out of date. Everything on this site is one step from the home page.',
@@ -101,13 +101,13 @@ export const publicationSections: Record<
   Publication['section'],
   { title: Localized; note?: Localized }
 > = {
-  'clinical-ai': { title: { en: 'Clinical AI', pt: 'IA clínica', es: 'IA clínica' } },
-  'under-review': { title: { en: 'Under Review', pt: 'Em avaliação', es: 'En revisión' } },
+  'clinical-ai': { title: { en: 'Clinical AI', pt: 'IA Clínica', es: 'IA Clínica' } },
+  'under-review': { title: { en: 'Under Review', pt: 'Em Avaliação', es: 'En Revisión' } },
   clinical: {
     title: {
       en: 'Clinical Case Reports and Reviews',
-      pt: 'Relatos de caso e revisões clínicas',
-      es: 'Casos clínicos y revisiones',
+      pt: 'Relatos de Caso e Revisões Clínicas',
+      es: 'Casos Clínicos y Revisiones',
     },
     note: {
       en: 'Case reports and a systematic review, mostly in ophthalmology, from medical school onwards.',
