@@ -60,7 +60,7 @@ export const ui = {
     description: {
       en: 'Papers and preprints by Rodrigo Gameiro, MD, MPH, on evaluating clinical AI, bias in health data, hallucination in medical AI and AI in medical education.',
       pt: 'Artigos e preprints de Rodrigo Gameiro, MD, MPH, sobre avaliação de IA clínica, vieses em dados de saúde, alucinações em IA médica e IA na educação médica.',
-      es: 'Artículos y preprints de Rodrigo Gameiro, MD, MPH, sobre evaluación de IA clínica, sesgos en datos de salud, alucinaciones en IA médica e IA en educación médica.',
+      es: 'Artículos y preprints de Rodrigo Gameiro, MD, MPH, sobre evaluación de IA clínica, sesgos en datos de salud, alucinaciones de la IA e IA en educación médica.',
     },
     intro: {
       en: 'Peer-reviewed papers and preprints, newest first.',

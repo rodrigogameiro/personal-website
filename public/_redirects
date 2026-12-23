@@ -4,3 +4,7 @@
 # a 301, so search engines treat the slash form as the only address. Add a line
 # here for every new page.
 /publications /publications/ 301
+/pt /pt/ 301
+/pt/publicacoes /pt/publicacoes/ 301
+/es /es/ 301
+/es/publicaciones /es/publicaciones/ 301
