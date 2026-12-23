@@ -42,7 +42,7 @@
     "doi": "10.1148/ryai.250731",
     "pmid": "42340188",
     "summary": {
-      "en": "Shows that chest-radiograph models can use X-ray exposure settings as a shortcut: a pneumothorax model's AUC fell from 0.94 to 0.56 when the link between exposure settings and labels was reversed.",
+      "en": "Shows that chest-radiograph models can use X-ray exposure settings as a shortcut: a pneumothorax model’s AUC fell from 0.94 to 0.56 when the link between exposure settings and labels was reversed.",
       "pt": "Mostra que modelos para radiografia de tórax podem usar os parâmetros de exposição dos raios X como atalho: a AUC de um modelo para pneumotórax caiu de 0,94 para 0,56 quando a relação entre os parâmetros de exposição e os rótulos foi invertida.",
       "es": "Muestra que los modelos para radiografía de tórax pueden usar los parámetros de exposición radiográfica como atajo: el AUC de un modelo para neumotórax cayó de 0,94 a 0,56 cuando se invirtió la relación entre los parámetros de exposición y las etiquetas."
     }
@@ -122,7 +122,7 @@
     "date": "2026-04-01",
     "doi": "10.1007/978-3-032-07830-8_17",
     "summary": {
-      "en": "A case study of MIT Critical Data's approach to medical AI, in the outcome volume of the UN Internet Governance Forum's coalition on data and AI governance.",
+      "en": "A case study of MIT Critical Data’s approach to medical AI, in the outcome volume of the UN Internet Governance Forum’s coalition on data and AI governance.",
       "pt": "Um estudo de caso sobre a abordagem do MIT Critical Data à IA médica, no volume que reúne os resultados da coalizão sobre governança de dados e IA do Fórum de Governança da Internet da ONU.",
       "es": "Un estudio de caso sobre el enfoque de MIT Critical Data para la IA médica, en el libro que reúne los resultados de la coalición sobre gobernanza de datos e IA del Foro para la Gobernanza de Internet de la ONU."
     }
@@ -186,7 +186,7 @@
       }
     ],
     "summary": {
-      "en": "Report of a red-teaming exercise that tested an academic medical center's internal generative AI tool for copyright leakage.",
+      "en": "Report of a red-teaming exercise that tested an academic medical center’s internal generative AI tool for copyright leakage.",
       "pt": "Relato de um exercício de red teaming que testou se a ferramenta interna de IA generativa de um centro médico acadêmico reproduzia conteúdo protegido por direitos autorais.",
       "es": "Informe de un ejercicio de red teaming que puso a prueba la herramienta interna de IA generativa de un centro médico académico para comprobar si reproducía contenido protegido por derechos de autor."
     }

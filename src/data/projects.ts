@@ -65,7 +65,7 @@ export const workThemes: readonly WorkTheme[] = [
       {
         id: 'ai-drivers-license',
         title: {
-          en: "A Driver's License for AI",
+          en: 'A Driver’s License for AI',
           pt: 'Uma carteira de motorista para a IA',
           es: 'Una licencia de conducir para la IA',
         },
@@ -95,7 +95,7 @@ export const workThemes: readonly WorkTheme[] = [
           es: 'El efecto de la IA en la toma de decisiones',
         },
         body: {
-          en: "I study how the timing of an AI recommendation changes people's reliance on it.",
+          en: 'I study how the timing of an AI recommendation changes people’s reliance on it.',
           pt: 'Estudo como o momento em que a IA apresenta uma recomendação altera o quanto as pessoas se apoiam nela.',
           es: 'Estudio cuánto se apoyan las personas en una recomendación de la IA según el momento en que aparece.',
         },
