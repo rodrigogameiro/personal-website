@@ -235,9 +235,6 @@ function venueOf(pub: Publication) {
   }
 }
 
-/** Links that identify the same work elsewhere (not related resources). */
-const IDENTIFYING_LINKS = new Set<unknown>(['arXiv', 'medRxiv', 'bioRxiv', 'PubMed Central']);
-
 /**
  * The published works shown on the publications page, in page order, as an
  * ItemList. Every author is listed as printed; entries that match isSelfAuthor
@@ -256,8 +253,10 @@ export function publicationList(pubs: Publication[], opts: { base: string; local
       const titleTranslation = pub.titleTranslation?.[locale];
       const sameAs = [
         ...(pub.pmid ? [pubmedUrl(pub.pmid)] : []),
+        // The same work on another site has that site's name as its label (see
+        // content.config.ts). Related resources have a text.
         ...(pub.links ?? [])
-          .filter((link) => IDENTIFYING_LINKS.has(link.label))
+          .filter((link) => typeof link.label === 'string')
           .map((link) => link.url),
       ].filter((link) => link !== url);
       return {
