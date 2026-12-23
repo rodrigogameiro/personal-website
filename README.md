@@ -82,7 +82,7 @@ A page is a template in `src/views/`, its address in each language in [`src/i18n
 │   ├── data/             all site content, in each language
 │   ├── i18n/             languages, page addresses, headings and labels
 │   ├── layouts/          BaseLayout: <head>, SEO and structured data
-│   ├── lib/              data access, JSON-LD builders, image generation
+│   ├── lib/              data access, typography, JSON-LD builders, image generation
 │   ├── pages/            the addresses of the site: pages, robots.txt, images
 │   ├── scripts/          theme switch, inlined in the page head
 │   ├── styles/           design tokens, base styles and the glass material
