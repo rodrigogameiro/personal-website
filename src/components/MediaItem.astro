@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import EntryMeta from './EntryMeta.astro';
 import Sep from './Sep.astro';
 import { localeOf, nameOrText, translator } from '../i18n/locales';
 import { mediaKinds } from '../i18n/ui';
@@ -17,6 +17,8 @@ const t = translator(locale);
 // Titles stay as published: one in another language than the page says so.
 const { language = 'en' } = item;
 const titleLang = language === locale ? undefined : language;
+
+const links = (item.links ?? []).map(({ label, url }) => ({ label: t(label), url }));
 ---
 
 <li class="media" id={item.id}>
@@ -39,15 +41,7 @@ const titleLang = language === locale ? undefined : language;
     <Sep />
     <time datetime={item.date}>{formatMonthYear(item.date, locale)}</time>
   </p>
-  <p class="media-meta">
-    <span class="tag">{t(mediaKinds[item.kind])}</span>
-    {item.links?.map((link) => (
-      <a class="media-link" href={link.url}>
-        {t(link.label)}
-        <Icon name="arrow-up-right" size={12} />
-      </a>
-    ))}
-  </p>
+  <EntryMeta kind={t(mediaKinds[item.kind])} links={links} />
 </li>
 
 <style>
@@ -63,12 +57,10 @@ const titleLang = language === locale ? undefined : language;
   }
 
   .media-title {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.005em;
-    text-wrap: pretty;
   }
 
   .media-title a {
@@ -83,52 +75,20 @@ const titleLang = language === locale ? undefined : language;
   .media-talk {
     margin-top: 0.15rem;
     color: var(--fg-soft);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     font-style: italic;
+    text-wrap: balance;
   }
 
   .media-source {
     margin-top: 0.35rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     line-height: 1.5;
   }
 
   .media-source cite {
     color: var(--fg-soft);
     font-style: italic;
-  }
-
-  .media-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.5rem;
-    margin-top: 0.65rem;
-    font-size: 0.8125rem;
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius-pill);
-    background: var(--hairline);
-    color: var(--fg-soft);
-    font-weight: 550;
-    line-height: 1.5;
-  }
-
-  .media-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15rem;
-    margin-left: 0.15rem;
-    font-weight: 550;
-    text-decoration: none;
-  }
-
-  .media-link:hover {
-    text-decoration: underline;
   }
 </style>

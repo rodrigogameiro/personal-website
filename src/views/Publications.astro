@@ -10,6 +10,7 @@ import { getMedia } from '../lib/media';
 import { getPublications, type PublicationSection } from '../lib/publications';
 import { mediaList, pageGraph, publicationList } from '../lib/schema';
 import { absoluteUrl } from '../lib/site';
+import { typeset } from '../lib/typography';
 
 const locale = localeOf(Astro.currentLocale);
 const t = translator(locale);
@@ -51,7 +52,7 @@ const orcid = profiles.find((p) => p.id === 'orcid');
 <BaseLayout title={title} description={description} schema={schema}>
   <header class="page-header">
     <h1 class="page-title">{t(ui.publications.title)}</h1>
-    <p class="page-intro">{t(ui.publications.intro)}</p>
+    <p class="page-intro">{typeset(t(ui.publications.intro))}</p>
     <ul class="chips" aria-label={t(ui.publications.profiles)}>
       {[scholar, orcid].map(
         (profile) =>
@@ -71,10 +72,10 @@ const orcid = profiles.find((p) => p.id === 'orcid');
     (section) =>
       section.items.length > 0 && (
         <section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
-          <h2 class="section-label" id={`${section.id}-title`}>
+          <h2 class="section-title" id={`${section.id}-title`}>
             {t(section.title)}
           </h2>
-          {section.note && <p class="section-note">{t(section.note)}</p>}
+          {section.note && <p class="section-note">{typeset(t(section.note))}</p>}
           <ol class="pub-list">
             {section.items.map((pub) => (
               <PublicationItem pub={pub} summary />
@@ -86,10 +87,10 @@ const orcid = profiles.find((p) => p.id === 'orcid');
 
   {media.length > 0 && (
     <section class="section" id="media" aria-labelledby="media-title">
-      <h2 class="section-label" id="media-title">
+      <h2 class="section-title" id="media-title">
         {t(ui.publications.media)}
       </h2>
-      <p class="section-note">{t(ui.publications.mediaNote)}</p>
+      <p class="section-note">{typeset(t(ui.publications.mediaNote))}</p>
       <ol class="media-list">
         {media.map((item) => (
           <MediaItem item={item} />
@@ -110,9 +111,9 @@ const orcid = profiles.find((p) => p.id === 'orcid');
 
   .section-note {
     margin-top: -0.75rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
   }
 
   .pub-list,

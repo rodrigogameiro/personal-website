@@ -1,0 +1,12 @@
+---
+/** A title or a reference, with the parts that no line may break kept whole. */
+import { unbrokenParts } from '../lib/typography';
+
+interface Props {
+  text: string;
+}
+
+const parts = unbrokenParts(Astro.props.text);
+---
+
+{parts.map((part, i) => (i % 2 === 1 ? <span class="unbroken">{part}</span> : part))}

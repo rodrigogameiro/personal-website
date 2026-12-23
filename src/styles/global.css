@@ -26,16 +26,19 @@
   --focus: light-dark(oklch(0.55 0.17 256), oklch(0.82 0.11 248));
   --selection: light-dark(oklch(0.85 0.07 250), oklch(0.42 0.1 255));
 
-  /* Ambient light behind the page (seen through the glass). */
+  /* Plain tile for content: white paper with a thin edge, or a lighter shade of the dark. */
+  --tile: light-dark(#fff, oklch(1 0 0 / 0.06));
+  --tile-edge: light-dark(oklch(0.22 0.02 260 / 0.08), transparent);
+
+  /* Ambient light above the page (seen through the glass). */
   --aurora-1: light-dark(oklch(0.86 0.085 240 / 0.6), oklch(0.42 0.11 255 / 0.42));
   --aurora-2: light-dark(oklch(0.89 0.07 300 / 0.5), oklch(0.4 0.11 300 / 0.32));
-  --aurora-3: light-dark(oklch(0.91 0.065 185 / 0.42), oklch(0.45 0.08 190 / 0.24));
 
   /*
    * Glass material.
    * The nav floats over arbitrary content, so its fill is dense enough for
    * full-strength text to keep >= 4.5:1 even over pure black or white.
-   * Chips and cards sit over the known, soft background and can be lighter.
+   * Chips sit over the known, soft background and can be lighter.
    */
   --glass-fill: light-dark(rgb(255 255 255 / 0.55), rgb(44 46 54 / 0.5));
   --glass-fill-nav: light-dark(rgb(255 255 255 / 0.64), rgb(30 31 37 / 0.74));
@@ -50,9 +53,21 @@
     0 1px 2px light-dark(rgb(20 24 40 / 0.06), rgb(0 0 0 / 0.35)),
     0 10px 30px -12px light-dark(rgb(20 24 40 / 0.18), rgb(0 0 0 / 0.55));
 
-  /* Rhythm. */
-  --measure: 42rem;
-  --gutter: clamp(1.25rem, 4.5vw, 2rem);
+  /*
+   * Type. Few sizes, each clearly apart from the next: small print, details,
+   * text, titles and headings. Only the name and the page titles are larger.
+   */
+  --text-caption: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-title: 1.3125rem;
+  --text-heading: 1.75rem;
+
+  /* Rhythm. The width of the text column is tuned to its text size (see .prose). */
+  --measure: 43.5rem;
+  --gutter: clamp(1.25rem, 6.25vw, 2rem);
+  /* How far the bar sits from the top of the screen. The fade under it follows. */
+  --nav-top: max(0.75rem, env(safe-area-inset-top));
   --radius-pill: 999px;
   --radius-card: 1.375rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -98,10 +113,9 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   line-height: 1.65;
   font-optical-sizing: auto;
-  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -117,14 +131,25 @@ h4 {
   text-wrap: balance;
 }
 
+/*
+ * Text is left-aligned, in full lines. text-wrap: pretty is not used: Safari evens the
+ * line ends with it by making every line shorter. typeset() in src/lib/typography.ts
+ * keeps a lone word off the last line instead.
+ */
 p {
   margin: 0;
-  text-wrap: pretty;
 }
 
-/* A date, such as "setembro de 2026", stays on one line. */
-time {
-  white-space: nowrap;
+/*
+ * Stays on one line: a date, such as "setembro de 2026", and the parts that
+ * src/lib/typography.ts picks. Not with very large text on a small screen (the em
+ * here is the visitor's own text size), where a long part would not fit.
+ */
+@media (min-width: 20em) {
+  time,
+  .unbroken {
+    white-space: nowrap;
+  }
 }
 
 ul,
@@ -193,20 +218,68 @@ a:hover {
 }
 
 /* ---------- Ambient background ------------------------------------------ */
+/*
+ * Two soft lights above the page, each fading out along a curve: a straight fade
+ * shows an edge where it ends. .ambient shows them behind everything;
+ * .scroll-edge repeats the same picture over the content, only along the top, so
+ * text fades out as it scrolls under the bar instead of showing above it. It is a
+ * sibling of the bar: a mask on an ancestor would cut the bar's blur off.
+ */
+
+.ambient,
+.scroll-edge {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      56rem 34rem at 8% -12%,
+      var(--aurora-1),
+      color-mix(in oklab, var(--aurora-1) 60%, transparent) 20%,
+      color-mix(in oklab, var(--aurora-1) 28%, transparent) 40%,
+      color-mix(in oklab, var(--aurora-1) 8%, transparent) 60%,
+      transparent 80%
+    ),
+    radial-gradient(
+      48rem 30rem at 92% -6%,
+      var(--aurora-2),
+      color-mix(in oklab, var(--aurora-2) 60%, transparent) 20%,
+      color-mix(in oklab, var(--aurora-2) 28%, transparent) 40%,
+      color-mix(in oklab, var(--aurora-2) 8%, transparent) 60%,
+      transparent 80%
+    );
+  background-size: 100% 100lvh;
+  background-repeat: no-repeat;
+}
 
 .ambient {
-  position: fixed;
-  inset: 0;
   z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(56rem 34rem at 8% -12%, var(--aurora-1), transparent 62%),
-    radial-gradient(48rem 30rem at 92% -6%, var(--aurora-2), transparent 60%),
-    radial-gradient(44rem 26rem at 48% 108%, var(--aurora-3), transparent 64%);
+  height: 100lvh;
+}
+
+.scroll-edge {
+  z-index: 40;
+  height: calc(var(--nav-top) + 5.75rem);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent,
+    rgb(0 0 0 / 0.35) 1.75rem,
+    rgb(0 0 0 / 0.72) 3rem,
+    #000 5.25rem
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent,
+    rgb(0 0 0 / 0.35) 1.75rem,
+    rgb(0 0 0 / 0.72) 3rem,
+    #000 5.25rem
+  );
 }
 
 /* A whisper of grain keeps the gradients from banding on wide displays. */
-.ambient::after {
+.ambient::after,
+.scroll-edge::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -229,35 +302,33 @@ main {
 }
 
 .section {
-  margin-top: clamp(3.5rem, 9vw, 5rem);
+  margin-top: clamp(4rem, 10vw, 5.5rem);
 }
 
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 1.5rem;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.section-title {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
-.section-label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--hairline);
+/*
+ * Running text. On wide screens its size and --measure go together: of the pairs
+ * tried, the line ends vary least with this one, in the three languages.
+ */
+.prose {
+  color: var(--fg-soft);
 }
 
 .prose > * + * {
   margin-top: 1.05em;
 }
 
-.prose {
-  color: var(--fg-soft);
+@media (min-width: 48rem) {
+  .prose {
+    font-size: 1.125rem;
+  }
 }
 
 .more-link {
@@ -288,7 +359,6 @@ main {
 .page-intro {
   margin-top: 1rem;
   color: var(--muted);
-  font-size: 1.125rem;
 }
 
 /* ---------- Glass material ---------------------------------------------- */
@@ -298,8 +368,9 @@ main {
  *   - a 1px specular rim (::after), brighter where the light falls;
  *   - a hairline edge and a soft shadow so the surface floats.
  * Only the nav uses a real backdrop-filter (.glass--blur): it is the one surface
- * that content scrolls beneath. Chips and cards sit over a soft, static
- * gradient where a blur would be invisible, so they skip the filter pass.
+ * that content scrolls beneath. Chips sit over a soft, static gradient where a
+ * blur would be invisible, so they skip the filter pass. Content itself (text,
+ * tiles) is never glass, so that the controls stand out from it.
  * backdrop-filter values are literal on purpose: WebKit drops var() inside it.
  * Refraction (SVG displacement) is deliberately not used: Safari and Firefox
  * discard the whole filter when it is present.
@@ -374,8 +445,9 @@ main {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .ambient {
-    display: none;
+  .ambient,
+  .scroll-edge {
+    background-image: none;
   }
 }
 
@@ -404,7 +476,8 @@ main {
     backdrop-filter: none;
   }
   .glass::after,
-  .ambient {
+  .ambient,
+  .scroll-edge {
     display: none;
   }
 }
@@ -419,7 +492,7 @@ main {
   padding: 0.45rem 0.95rem 0.45rem 0.8rem;
   border-radius: var(--radius-pill);
   color: var(--fg);
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   font-weight: 550;
   line-height: 1.2;
   text-decoration: none;
@@ -436,6 +509,13 @@ main {
 @media (hover: hover) {
   .chip:hover {
     transform: translateY(-1px);
+  }
+}
+
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse) {
+  .chip {
+    min-height: 2.75rem;
   }
 }
 
@@ -480,6 +560,7 @@ main {
     line-height: 1.45;
   }
   .ambient,
+  .scroll-edge,
   .site-header,
   .site-footer,
   .skip-link,

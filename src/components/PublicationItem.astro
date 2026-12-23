@@ -1,9 +1,11 @@
 ---
-import Icon from './Icon.astro';
+import EntryMeta from './EntryMeta.astro';
 import Sep from './Sep.astro';
+import Unbroken from './Unbroken.astro';
 import { localeOf, nameOrText, translator } from '../i18n/locales';
 import { publicationKinds } from '../i18n/ui';
 import { doiUrl, primaryUrl, pubmedUrl, type Publication } from '../lib/publications';
+import { authorParts, typeset } from '../lib/typography';
 
 interface Props {
   pub: Publication;
@@ -27,48 +29,51 @@ const links = [
   ...(pub.doi ? [{ label: 'DOI', url: doiUrl(pub.doi) }] : []),
   ...(pub.pmid ? [{ label: 'PubMed', url: pubmedUrl(pub.pmid) }] : []),
   ...(pub.links ?? []),
-];
-
-// Every odd part is a page range, such as "684–701". Browsers may break a line
-// after the dash, so each range gets an element that keeps it whole.
-const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
+].map(({ label, url }) => ({ label: nameOrText(label, locale), url }));
 ---
 
 <li class="pub" id={pub.id}>
   <h3 class="pub-title" lang={titleLang}>
-    {href ? <a href={href}>{pub.title}</a> : pub.title}
+    {href ? (
+      <a href={href}>
+        <Unbroken text={pub.title} />
+      </a>
+    ) : (
+      <Unbroken text={pub.title} />
+    )}
   </h3>
   {titleTranslation && <p class="pub-translation">{titleTranslation}</p>}
-  <p class="pub-authors">{pub.authors}</p>
+  <p class="pub-authors">
+    {authorParts(pub.authors).map((part, i) => (
+      <>
+        {i > 0 && ', '}
+        <span class="unbroken">{part}</span>
+      </>
+    ))}
+  </p>
   <p class="pub-venue">
     {underReview ? (
       <span>{pub.venue}</span>
     ) : (
       <>
-        <cite>{pub.venue}</cite>
+        <cite>
+          <Unbroken text={pub.venue} />
+        </cite>
         {pub.citation && (
-          <span class="pub-citation">
+          <>
             {', '}
-            {citationParts.map((part, i) =>
-              i % 2 === 1 ? <span class="pub-pages">{part}</span> : part,
-            )}
-          </span>
+            <Unbroken text={pub.citation} />
+          </>
         )}
-        <Sep />
-        <span>{pub.year}</span>
+        <span class="unbroken">
+          <Sep />
+          {pub.year}
+        </span>
       </>
     )}
   </p>
-  <p class="pub-meta">
-    <span class="tag">{t(publicationKinds[pub.kind])}</span>
-    {links.map((link) => (
-      <a class="pub-link" href={link.url}>
-        {nameOrText(link.label, locale)}
-        <Icon name="arrow-up-right" size={12} />
-      </a>
-    ))}
-  </p>
-  {summary && pub.summary && <p class="pub-summary">{t(pub.summary)}</p>}
+  <EntryMeta kind={t(publicationKinds[pub.kind])} links={links} />
+  {summary && pub.summary && <p class="pub-summary">{typeset(t(pub.summary))}</p>}
 </li>
 
 <style>
@@ -84,12 +89,10 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
   }
 
   .pub-title {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: -0.005em;
-    text-wrap: pretty;
   }
 
   .pub-title a {
@@ -104,7 +107,7 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
   .pub-translation {
     margin-top: 0.15rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     font-style: italic;
   }
 
@@ -112,7 +115,7 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
   .pub-venue {
     margin-top: 0.35rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     line-height: 1.5;
   }
 
@@ -125,47 +128,10 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
     font-style: italic;
   }
 
-  .pub-pages {
-    white-space: nowrap;
-  }
-
-  .pub-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.5rem;
-    margin-top: 0.65rem;
-    font-size: 0.8125rem;
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius-pill);
-    background: var(--hairline);
-    color: var(--fg-soft);
-    font-weight: 550;
-    line-height: 1.5;
-  }
-
-  .pub-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15rem;
-    margin-left: 0.15rem;
-    font-weight: 550;
-    text-decoration: none;
-  }
-
-  .pub-link:hover {
-    text-decoration: underline;
-  }
-
   .pub-summary {
     margin-top: 0.6rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     line-height: 1.55;
   }
 </style>

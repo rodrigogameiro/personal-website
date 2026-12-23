@@ -1,11 +1,12 @@
 ---
 /**
  * A visual " · " separator. Real spaces keep copied text and search snippets
- * readable; the dot itself is hidden from screen readers.
+ * readable, and no line breaks at the first one, so that none starts with the dot.
+ * The dot itself is hidden from screen readers.
  */
 ---
 
-{' '}
+{'\u00a0'}
 <span class="sep" aria-hidden="true">
   ·
 </span>{' '}
