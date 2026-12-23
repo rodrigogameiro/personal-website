@@ -1,8 +1,13 @@
 ---
 import Sep from './Sep.astro';
 import { person } from '../data/profile';
+import { localeOf, translator } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 import { formatMonthYear, yearOf } from '../lib/site';
 import { siteConfig } from '../site.config';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
 ---
 
 <footer class="site-footer">
@@ -11,10 +16,12 @@ import { siteConfig } from '../site.config';
       © {yearOf(siteConfig.dateModified)} {person.name}
     </p>
     <p>
-      Updated{' '}
-      <time datetime={siteConfig.dateModified}>{formatMonthYear(siteConfig.dateModified)}</time>
+      {t(ui.footer.updated)}{' '}
+      <time datetime={siteConfig.dateModified}>
+        {formatMonthYear(siteConfig.dateModified, locale)}
+      </time>
       <Sep />
-      <a href={siteConfig.repository}>Source</a>
+      <a href={siteConfig.repository}>{t(ui.footer.source)}</a>
     </p>
   </div>
 </footer>

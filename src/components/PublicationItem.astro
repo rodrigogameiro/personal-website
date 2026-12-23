@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import Sep from './Sep.astro';
+import { localeOf, translator } from '../i18n/locales';
+import { publicationKinds } from '../i18n/ui';
 import { doiUrl, primaryUrl, pubmedUrl, type Publication } from '../lib/publications';
 
 interface Props {
@@ -10,6 +12,14 @@ interface Props {
 }
 
 const { pub, summary = false } = Astro.props;
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
+
+// Titles stay as published: one in another language than the page says so.
+const { language = 'en' } = pub;
+const titleLang = language === locale ? undefined : language;
+const titleTranslation = pub.titleTranslation?.[locale];
+
 const href = primaryUrl(pub);
 const underReview = pub.section === 'under-review';
 
@@ -25,10 +35,10 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
 ---
 
 <li class="pub" id={pub.id}>
-  <h3 class="pub-title" lang={pub.language}>
+  <h3 class="pub-title" lang={titleLang}>
     {href ? <a href={href}>{pub.title}</a> : pub.title}
   </h3>
-  {pub.titleTranslation && <p class="pub-translation">{pub.titleTranslation}</p>}
+  {titleTranslation && <p class="pub-translation">{titleTranslation}</p>}
   <p class="pub-authors">{pub.authors}</p>
   <p class="pub-venue">
     {underReview ? (
@@ -50,15 +60,15 @@ const citationParts = pub.citation?.split(/(\d+–\d+)/) ?? [];
     )}
   </p>
   <p class="pub-meta">
-    <span class="tag">{pub.kind}</span>
+    <span class="tag">{t(publicationKinds[pub.kind])}</span>
     {links.map((link) => (
       <a class="pub-link" href={link.url}>
-        {link.label}
+        {t(link.label)}
         <Icon name="arrow-up-right" size={12} />
       </a>
     ))}
   </p>
-  {summary && pub.summary && <p class="pub-summary">{pub.summary}</p>}
+  {summary && pub.summary && <p class="pub-summary">{t(pub.summary)}</p>}
 </li>
 
 <style>

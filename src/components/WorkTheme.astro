@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { WorkTheme } from '../data/projects';
+import { localeOf, translator } from '../i18n/locales';
 
 interface Props {
   theme: WorkTheme;
@@ -8,6 +9,7 @@ interface Props {
 
 const { theme } = Astro.props;
 const paired = theme.projects.length === 2;
+const t = translator(localeOf(Astro.currentLocale));
 ---
 
 <section class:list={['theme', `theme--${theme.tone}`]} aria-labelledby={`${theme.id}-title`}>
@@ -15,15 +17,15 @@ const paired = theme.projects.length === 2;
     <span class="theme-icon">
       <Icon name={theme.icon} size={20} />
     </span>
-    {theme.title}
+    {t(theme.title)}
   </h3>
   <div class:list={['theme-projects', { 'theme-projects--pair': paired }]}>
     {theme.projects.map((project) => (
       <article class="project glass" aria-labelledby={`${project.id}-title`}>
         <h4 class="project-title" id={`${project.id}-title`}>
-          {project.title}
+          {t(project.title)}
         </h4>
-        <p class="project-body">{project.body}</p>
+        <p class="project-body">{t(project.body)}</p>
       </article>
     ))}
   </div>

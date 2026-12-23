@@ -20,7 +20,11 @@
     "url": "https://criticaldata.mit.edu/events/san-francisco-2026",
     "links": [
       {
-        "label": "Program",
+        "label": {
+          "en": "Program",
+          "pt": "Programa",
+          "es": "Programa"
+        },
         "url": "https://criticaldata.mit.edu/events/san-francisco-2026/day-2"
       }
     ]
@@ -54,7 +58,11 @@
     "url": "https://care.choc.org/experts-address-the-most-pressing-challenges-at-pediatric-lifespan-data-science-conference/",
     "links": [
       {
-        "label": "Program",
+        "label": {
+          "en": "Program",
+          "pt": "Programa",
+          "es": "Programa"
+        },
         "url": "https://care.choc.org/wp-content/uploads/2025/05/Data_science_conference_2025-1-1.pdf"
       }
     ]
@@ -74,12 +82,20 @@
     "kind": "Panel",
     "title": "Data and AI Governance from the Global Majority",
     "source": "United Nations Internet Governance Forum",
-    "location": "Riyadh, Saudi Arabia",
+    "location": {
+      "en": "Riyadh, Saudi Arabia",
+      "pt": "Riad, Arábia Saudita",
+      "es": "Riad, Arabia Saudita"
+    },
     "date": "2024-12-18",
     "url": "https://www.intgovforum.org/en/content/igf-2024-dc-daig-data-and-ai-governance-from-the-global-majority",
     "links": [
       {
-        "label": "Recording",
+        "label": {
+          "en": "Recording",
+          "pt": "Gravação",
+          "es": "Grabación"
+        },
         "url": "https://www.youtube.com/watch?v=F_t03Go33yQ"
       }
     ]

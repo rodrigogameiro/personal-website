@@ -2,15 +2,19 @@
 import EmailLink from './EmailLink.astro';
 import Icon from './Icon.astro';
 import { emails, profiles } from '../data/profile';
+import { localeOf, translator } from '../i18n/locales';
+import { ui } from '../i18n/ui';
+
+const t = translator(localeOf(Astro.currentLocale));
 ---
 
 <div class="contact">
   <div class="contact-group">
-    <h3 class="contact-heading">Email</h3>
+    <h3 class="contact-heading">{t(ui.home.addresses)}</h3>
     <dl class="emails">
       {emails.map((email) => (
         <div class="email-row">
-          <dt>{email.label}</dt>
+          <dt>{t(email.label)}</dt>
           <dd>
             <EmailLink address={email.address} />
           </dd>
@@ -20,7 +24,7 @@ import { emails, profiles } from '../data/profile';
   </div>
 
   <div class="contact-group">
-    <h3 class="contact-heading">Elsewhere</h3>
+    <h3 class="contact-heading">{t(ui.home.elsewhere)}</h3>
     <ul class="profiles">
       {profiles.map((profile) => (
         <li>

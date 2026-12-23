@@ -1,10 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import { person } from '../data/profile';
+import { localeOf, routes, translator } from '../i18n/locales';
+import { ui } from '../i18n/ui';
+
+const locale = localeOf(Astro.currentLocale);
+const t = translator(locale);
+const home = routes.home[locale];
 
 const links = [
-  { href: '/publications/', label: 'Publications' },
-  { href: '/#contact', label: 'Contact', hideOnNarrow: true },
+  { href: routes.publications[locale], label: t(ui.nav.publications) },
+  { href: `${home}#contact`, label: t(ui.nav.contact), hideOnNarrow: true },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
@@ -12,8 +18,8 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
 ---
 
 <header class="site-header">
-  <nav class="nav glass glass--blur" aria-label="Primary">
-    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+  <nav class="nav glass glass--blur" aria-label={t(ui.nav.label)}>
+    <a class="brand" href={home} aria-current={path === home ? 'page' : undefined}>
       {person.name}
     </a>
     <div class="nav-end">
@@ -34,7 +40,7 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
         aria-checked="false"
         data-theme-switch
       >
-        <span class="visually-hidden">Dark mode</span>
+        <span class="visually-hidden">{t(ui.nav.darkMode)}</span>
         <span class="icon-moon">
           <Icon name="moon" size={18} />
         </span>

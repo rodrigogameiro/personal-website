@@ -14,11 +14,19 @@
     "pmid": "39901158",
     "links": [
       {
-        "label": "Glossary",
+        "label": {
+          "en": "Glossary",
+          "pt": "Glossário",
+          "es": "Glosario"
+        },
         "url": "https://github.com/MIT-LCP/the-bias-glossary/wiki"
       }
     ],
-    "summary": "An open-source, community-maintained repository that documents known biases in health datasets, piloted on MIMIC-IV."
+    "summary": {
+      "en": "An open-source, community-maintained repository that documents known biases in health datasets, piloted on MIMIC-IV.",
+      "pt": "Um repositório de código aberto, mantido pela comunidade, que documenta vieses conhecidos em conjuntos de dados de saúde, com projeto-piloto no MIMIC-IV.",
+      "es": "Un repositorio de código abierto, mantenido por la comunidad, que documenta sesgos conocidos en conjuntos de datos de salud, con una prueba piloto en MIMIC-IV."
+    }
   },
   {
     "id": "cxr-exposure-parameters-2026",
@@ -33,7 +41,11 @@
     "date": "2026-06-24",
     "doi": "10.1148/ryai.250731",
     "pmid": "42340188",
-    "summary": "Shows that chest-radiograph models can use X-ray exposure settings as a shortcut: a pneumothorax model's AUC fell from 0.94 to 0.56 when the link between exposure settings and labels was reversed."
+    "summary": {
+      "en": "Shows that chest-radiograph models can use X-ray exposure settings as a shortcut: a pneumothorax model's AUC fell from 0.94 to 0.56 when the link between exposure settings and labels was reversed.",
+      "pt": "Mostra que modelos para radiografia de tórax podem usar os parâmetros de exposição do raio X como atalho: a AUC de um modelo para pneumotórax caiu de 0,94 para 0,56 quando a relação entre os parâmetros de exposição e os rótulos foi invertida.",
+      "es": "Muestra que los modelos para radiografía de tórax pueden usar los parámetros de exposición de los rayos X como atajo: el AUC de un modelo para neumotórax cayó de 0,94 a 0,56 cuando se invirtió la relación entre los parámetros de exposición y las etiquetas."
+    }
   },
   {
     "id": "medical-hallucinations-2025",
@@ -53,7 +65,11 @@
         "url": "https://arxiv.org/abs/2503.05777"
       }
     ],
-    "summary": "A taxonomy and benchmark of hallucination in medical foundation models, with a survey of clinicians."
+    "summary": {
+      "en": "A taxonomy and benchmark of hallucination in medical foundation models, with a survey of clinicians.",
+      "pt": "Uma taxonomia e um benchmark das alucinações em modelos fundacionais médicos, com um levantamento entre profissionais de saúde.",
+      "es": "Una taxonomía y un benchmark de las alucinaciones en modelos fundacionales médicos, con una encuesta a clínicos."
+    }
   },
   {
     "id": "ai-competencies-meded-2026",
@@ -68,7 +84,11 @@
     "date": "2026-05-12",
     "doi": "10.1038/s41746-026-02761-9",
     "pmid": "42120544",
-    "summary": "A scoping review of 54 studies that organizes proposed AI competencies for medical students into seven domains, 37 competencies and 170 learning objectives."
+    "summary": {
+      "en": "A scoping review of 54 studies that organizes proposed AI competencies for medical students into seven domains, 37 competencies and 170 learning objectives.",
+      "pt": "Uma revisão de escopo de 54 estudos que organiza as competências em IA propostas para estudantes de medicina em sete domínios, 37 competências e 170 objetivos de aprendizagem.",
+      "es": "Una revisión de alcance de 54 estudios que organiza las competencias en IA propuestas para estudiantes de medicina en siete dominios, 37 competencias y 170 objetivos de aprendizaje."
+    }
   },
   {
     "id": "ai-critical-care-2025",
@@ -83,7 +103,11 @@
     "date": "2025-08-18",
     "doi": "10.62675/2965-2774.20250380",
     "pmid": "40834168",
-    "summary": "A narrative review of the benefits, risks and practical use of AI in critical care, including bias and environmental cost."
+    "summary": {
+      "en": "A narrative review of the benefits, risks and practical use of AI in critical care, including bias and environmental cost.",
+      "pt": "Uma revisão narrativa dos benefícios, dos riscos e do uso prático da IA em terapia intensiva, incluindo vieses e custo ambiental.",
+      "es": "Una revisión narrativa de los beneficios, los riesgos y el uso práctico de la IA en cuidados intensivos, incluidos los sesgos y el costo ambiental."
+    }
   },
   {
     "id": "ai-bias-to-ai-by-us-2026",
@@ -97,7 +121,11 @@
     "year": 2026,
     "date": "2026-04-01",
     "doi": "10.1007/978-3-032-07830-8_17",
-    "summary": "A case study of MIT Critical Data's approach to medical AI, in the outcome volume of the UN Internet Governance Forum's coalition on data and AI governance."
+    "summary": {
+      "en": "A case study of MIT Critical Data's approach to medical AI, in the outcome volume of the UN Internet Governance Forum's coalition on data and AI governance.",
+      "pt": "Um estudo de caso sobre a abordagem do MIT Critical Data à IA médica, no livro de resultados da coalizão sobre governança de dados e IA do Fórum de Governança da Internet da ONU.",
+      "es": "Un estudio de caso sobre el enfoque de MIT Critical Data para la IA médica, en el libro de resultados de la coalición sobre gobernanza de datos e IA del Foro de Gobernanza de Internet de la ONU."
+    }
   },
   {
     "id": "llm-chatbots-engagement-2025",
@@ -111,7 +139,11 @@
     "date": "2025-12-22",
     "doi": "10.1186/s40900-025-00804-1",
     "pmid": "41430630",
-    "summary": "How patients and non-academic partners can shape the design and oversight of LLM health chatbots."
+    "summary": {
+      "en": "How patients and non-academic partners can shape the design and oversight of LLM health chatbots.",
+      "pt": "Como pacientes e parceiros não acadêmicos podem ajudar a definir o projeto e a supervisão de chatbots de saúde baseados em LLMs.",
+      "es": "Cómo los pacientes y los colaboradores no académicos pueden ayudar a definir el diseño y la supervisión de los chatbots de salud basados en LLM."
+    }
   },
   {
     "id": "beyond-ethics-2025",
@@ -130,7 +162,11 @@
         "url": "https://arxiv.org/abs/2510.10338"
       }
     ],
-    "summary": "A perspective arguing that medical AI built for diverse and resource-constrained settings also pays off commercially."
+    "summary": {
+      "en": "A perspective arguing that medical AI built for diverse and resource-constrained settings also pays off commercially.",
+      "pt": "Um artigo de perspectiva que defende que a IA médica feita para contextos diversos e com poucos recursos também traz retorno comercial.",
+      "es": "Un artículo de perspectiva que sostiene que la IA médica hecha para entornos diversos y con pocos recursos también resulta rentable."
+    }
   },
   {
     "id": "red-teaming-genai-2025",
@@ -149,7 +185,11 @@
         "url": "https://arxiv.org/abs/2506.22523"
       }
     ],
-    "summary": "Report of a red-teaming exercise that tested an academic medical center's internal generative AI tool for copyright leakage."
+    "summary": {
+      "en": "Report of a red-teaming exercise that tested an academic medical center's internal generative AI tool for copyright leakage.",
+      "pt": "Relato de um exercício de red teaming que testou a ferramenta interna de IA generativa de um centro médico acadêmico em busca de vazamento de conteúdo protegido por direitos autorais.",
+      "es": "Informe de un ejercicio de red teaming que puso a prueba la herramienta interna de IA generativa de un centro médico académico en busca de filtraciones de contenido protegido por derechos de autor."
+    }
   },
   {
     "id": "cxr-authorship-provenance-2026",
@@ -163,7 +203,11 @@
     "date": "2026-12-16",
     "doi": "10.1371/journal.pdig.0001882",
     "pmid": "43197715",
-    "summary": "An analysis of 928 studies on computer vision for chest X-rays: high-income countries accounted for 60% of first authors and 76% of dataset mentions, and low-income countries for almost none."
+    "summary": {
+      "en": "An analysis of 928 studies on computer vision for chest X-rays: high-income countries accounted for 60% of first authors and 76% of dataset mentions, and low-income countries for almost none.",
+      "pt": "Uma análise de 928 estudos sobre visão computacional em radiografias de tórax: países de alta renda responderam por 60% dos primeiros autores e 76% das menções a conjuntos de dados, e países de baixa renda, por quase nada.",
+      "es": "Un análisis de 928 estudios sobre visión artificial en radiografías de tórax: los países de ingresos altos representaron el 60 % de los primeros autores y el 76 % de las menciones a conjuntos de datos, y los de ingresos bajos, casi nada."
+    }
   },
   {
     "id": "sakshi-colm-2026",
@@ -174,7 +218,11 @@
     "venue": "COLM 2026 Workshop on Deploying AI in Healthcare (DAIH)",
     "year": 2026,
     "date": "2026-10-09",
-    "summary": "A platform for investigating failures of deployed clinical AI."
+    "summary": {
+      "en": "A platform for investigating failures of deployed clinical AI.",
+      "pt": "Uma plataforma para investigar falhas de IA clínica já em uso.",
+      "es": "Una plataforma para investigar fallos de la IA clínica ya en uso."
+    }
   },
   {
     "id": "paint-mrl-2026",
@@ -189,11 +237,19 @@
     "doi": "10.18653/2026.mrl-1.51",
     "links": [
       {
-        "label": "Code",
+        "label": {
+          "en": "Code",
+          "pt": "Código",
+          "es": "Código"
+        },
         "url": "https://github.com/tinaboya/PAINT"
       }
     ],
-    "summary": "A framework for studying how pain is described in medical exams and clinical texts in English, Spanish, Portuguese and Japanese, with labels from large language models validated by clinicians."
+    "summary": {
+      "en": "A framework for studying how pain is described in medical exams and clinical texts in English, Spanish, Portuguese and Japanese, with labels from large language models validated by clinicians.",
+      "pt": "Um framework para estudar como a dor é descrita em provas de medicina e em textos clínicos em inglês, espanhol, português e japonês, com rótulos gerados por grandes modelos de linguagem e validados por profissionais de saúde.",
+      "es": "Un marco para estudiar cómo se describe el dolor en exámenes de medicina y en textos clínicos en inglés, español, portugués y japonés, con etiquetas generadas por grandes modelos de lenguaje y validadas por clínicos."
+    }
   },
   {
     "id": "syphilitic-ocular-2025",
@@ -273,7 +329,10 @@
   {
     "id": "canaliculitis-2017",
     "title": "Relato de Caso: Canaliculite Primária",
-    "titleTranslation": "Case report: primary canaliculitis",
+    "titleTranslation": {
+      "en": "Case report: primary canaliculitis",
+      "es": "Caso clínico: canaliculitis primaria"
+    },
     "language": "pt",
     "authors": "Gameiro Filho AR, Gameiro RR, Lopes GJA",
     "kind": "Case report",
