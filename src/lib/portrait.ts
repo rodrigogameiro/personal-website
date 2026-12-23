@@ -3,8 +3,8 @@
  *
  * - Plain crops in the aspect ratios Google recommends for structured-data
  *   images (1:1, 4:3, 16:9), served from /images/rodrigo-gameiro-<ratio>.jpg.
- * - A link-preview card (/og.jpg): the portrait centered on the site's soft
- *   background. No text is drawn: social cards show the page title anyway.
+ * - A link-preview card (/og.jpg): the portrait centered on the background of
+ *   the light theme. No text is drawn: social cards show the page title anyway.
  *
  * Crops are never upscaled, so a higher-resolution source photo improves every
  * output automatically. sharp writes no metadata (EXIF, GPS) to the outputs.
@@ -14,6 +14,7 @@ import { resolve } from 'node:path';
 import sharp from 'sharp';
 
 const SOURCE = resolve(process.cwd(), 'src/assets/headshot.jpg');
+const STYLES = resolve(process.cwd(), 'src/styles/global.css');
 
 /**
  * Height of the eyes in the source photo, as a fraction of its height. Crops
@@ -72,74 +73,83 @@ export async function croppedPortrait(ratio: PortraitRatio): Promise<Buffer> {
     .toBuffer();
 }
 
-/** Soft background matching the site's light theme. */
-function background(width: number, height: number): Buffer {
+/**
+ * The light theme's value of a color token in global.css, which must be an oklch()
+ * color inside light-dark(). In sRGB, because sharp draws oklch() in an SVG as black.
+ */
+export function lightColor(css: string, token: string) {
+  const value = new RegExp(`${token}:\\s*light-dark\\(\\s*oklch\\(([^)]+)\\)`).exec(css)?.[1];
+  if (!value) throw new Error(`global.css has no light oklch() color named ${token}`);
+  const [lightness = 0, chroma = 0, hue = 0, opacity = 1] = value.split(/[\s/]+/).map(Number);
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  // OKLab to linear sRGB: https://bottosson.github.io/posts/oklab/
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const rgb = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((linear) => {
+    const encoded = linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055;
+    return Math.round(255 * Math.min(1, Math.max(0, encoded)));
+  });
+  return { rgb, opacity };
+}
+
+/** A light of .ambient in global.css: offsets, and how much of the light is left there. */
+const fade = [
+  [0, 1],
+  [0.2, 0.6],
+  [0.4, 0.28],
+  [0.6, 0.08],
+  [0.8, 0],
+] as const;
+
+function light(id: string, { rgb, opacity }: ReturnType<typeof lightColor>, transform: string) {
+  const stops = fade.map(
+    ([offset, left]) =>
+      `<stop offset="${offset}" stop-color="rgb(${rgb.join()})" stop-opacity="${opacity * left}"/>`,
+  );
+  return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="${transform}">${stops.join('')}</radialGradient>`;
+}
+
+/** The background of the light theme: .ambient in global.css, with 1rem = 16px. */
+async function background(width: number, height: number): Promise<Buffer> {
+  const css = await readFile(STYLES, 'utf8');
+  const paper = `rgb(${lightColor(css, '--bg').rgb.join()})`;
+  const blue = `translate(${0.08 * width} ${-0.12 * height}) scale(896 544)`;
+  const violet = `translate(${0.92 * width} ${-0.06 * height}) scale(768 480)`;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
   <defs>
-    <radialGradient id="a" cx="8%" cy="-12%" r="75%">
-      <stop offset="0" stop-color="#b9cff4" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#b9cff4" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="b" cx="92%" cy="-6%" r="65%">
-      <stop offset="0" stop-color="#dccdf3" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#dccdf3" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="c" cx="48%" cy="112%" r="70%">
-      <stop offset="0" stop-color="#c3eadf" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#c3eadf" stop-opacity="0"/>
-    </radialGradient>
+    ${light('blue', lightColor(css, '--aurora-1'), blue)}
+    ${light('violet', lightColor(css, '--aurora-2'), violet)}
   </defs>
-  <rect width="100%" height="100%" fill="#f7f8fb"/>
-  <rect width="100%" height="100%" fill="url(#a)"/>
-  <rect width="100%" height="100%" fill="url(#b)"/>
-  <rect width="100%" height="100%" fill="url(#c)"/>
+  <rect width="100%" height="100%" fill="${paper}"/>
+  <rect width="100%" height="100%" fill="url(#violet)"/>
+  <rect width="100%" height="100%" fill="url(#blue)"/>
 </svg>`);
 }
 
-const circle = (size: number, fill: string, opacity = 1) =>
-  Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${fill}" fill-opacity="${opacity}"/></svg>`,
-  );
-
-/** The portrait in a light ring, centered on the soft background (JPEG). */
+/** The portrait as a circle, centered on the background of the page (JPEG). */
 export async function portraitCard(width: number, height: number): Promise<Buffer> {
   const source = await loadSource();
   const square = cropBox(source.width, source.height, '1x1');
   // Never upscale beyond the source.
   const d = Math.min(square.width, Math.round(height * 0.66));
-  const ring = d + 20;
-  const shadowSize = ring + 120;
-
+  const circle = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${d}" height="${d}"><circle cx="50%" cy="50%" r="50%"/></svg>`,
+  );
   const face = await sharp(source.data)
     .extract(square)
     .resize(d, d)
-    .composite([{ input: circle(d, '#fff'), blend: 'dest-in' }])
-    .png()
-    .toBuffer();
-  const shadow = await sharp(circle(ring, '#1c2340', 0.22))
-    .extend({
-      top: 60,
-      bottom: 60,
-      left: 60,
-      right: 60,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .blur(26)
+    .composite([{ input: circle, blend: 'dest-in' }])
     .png()
     .toBuffer();
 
-  const at = (size: number, dy = 0) => ({
-    left: Math.round((width - size) / 2),
-    top: Math.round((height - size) / 2 + dy),
-  });
-
-  return sharp(background(width, height))
-    .composite([
-      { input: shadow, ...at(shadowSize, 14) },
-      { input: circle(ring, '#ffffff', 0.85), ...at(ring) },
-      { input: face, ...at(d) },
-    ])
-    .flatten({ background: '#f7f8fb' })
+  return sharp(await background(width, height))
+    .composite([{ input: face }])
     .jpeg({ quality: 86, mozjpeg: true })
     .toBuffer();
 }
