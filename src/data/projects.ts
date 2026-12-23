@@ -37,8 +37,8 @@ export const workThemes: readonly WorkTheme[] = [
         title: { en: 'ABBIE', pt: 'ABBIE', es: 'ABBIE' },
         body: {
           en: 'A system I am building that brings specialist diagnostic AI tools together to support clinicians. I also test how such tools perform across the full range of patients seen in practice.',
-          pt: 'Um sistema que estou desenvolvendo e que reúne ferramentas especializadas de IA diagnóstica para apoiar os profissionais de saúde. Também testo como ferramentas desse tipo se saem com todos os perfis de paciente vistos na prática.',
-          es: 'Un sistema que estoy desarrollando y que reúne herramientas especializadas de IA diagnóstica para apoyar a los clínicos. También pruebo cómo funcionan las herramientas de este tipo con toda la variedad de pacientes que se ven en la práctica.',
+          pt: 'Estou desenvolvendo um sistema que reúne ferramentas especializadas de IA diagnóstica para apoiar os profissionais de saúde. Também testo o desempenho desse tipo de ferramenta em toda a variedade de pacientes atendidos na prática clínica.',
+          es: 'Estoy desarrollando un sistema que reúne herramientas especializadas de IA diagnóstica para apoyar a los clínicos. También pongo a prueba este tipo de herramientas con toda la variedad de pacientes que se ven en la práctica clínica.',
         },
       },
     ],
@@ -71,7 +71,7 @@ export const workThemes: readonly WorkTheme[] = [
         },
         body: {
           en: 'I explore whether licensing AI, much as we license drivers, is a workable way to regulate it.',
-          pt: 'Exploro se habilitar a IA, como fazemos com motoristas, é uma forma viável de regulá-la.',
+          pt: 'Analiso se exigir habilitação da IA, como se exige dos motoristas, é uma forma viável de regulá-la.',
           es: 'Exploro si otorgar licencias a la IA, como hacemos con los conductores, es una forma viable de regularla.',
         },
       },
@@ -96,8 +96,8 @@ export const workThemes: readonly WorkTheme[] = [
         },
         body: {
           en: "I study how the timing of an AI recommendation changes people's reliance on it.",
-          pt: 'Estudo como o momento em que uma recomendação da IA aparece muda o quanto as pessoas se apoiam nela.',
-          es: 'Estudio cómo el momento en que aparece una recomendación de la IA cambia cuánto se apoyan las personas en ella.',
+          pt: 'Estudo como o momento em que a IA apresenta uma recomendação altera o quanto as pessoas se apoiam nela.',
+          es: 'Estudio cuánto se apoyan las personas en una recomendación de la IA según el momento en que aparece.',
         },
       },
     ],
