@@ -10,8 +10,8 @@ const locale = localeOf(Astro.currentLocale);
 const t = translator(locale);
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
+<footer class="site-footer container">
+  <div class="footer-inner">
     <p>
       © {yearOf(siteConfig.dateModified)} {person.name}
     </p>
@@ -39,7 +39,7 @@ const t = translator(locale);
     padding-top: 1.5rem;
     border-top: 1px solid var(--hairline);
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: var(--text-caption);
   }
 
   .footer-inner a {

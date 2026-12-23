@@ -1,0 +1,47 @@
+---
+/** The last line of an entry in a list: what it is, then links to it elsewhere. */
+import Icon from './Icon.astro';
+
+interface Props {
+  kind: string;
+  links: readonly { label: string; url: string }[];
+}
+
+const { kind, links } = Astro.props;
+---
+
+<p class="entry-meta">
+  <span>{kind}</span>
+  {links.map((link) => (
+    <a href={link.url}>
+      {link.label}
+      <Icon name="arrow-up-right" size={12} />
+    </a>
+  ))}
+</p>
+
+<style>
+  .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.875rem;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  /* The padding makes each link 28px tall, for fingers. */
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding-block: 0.25rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

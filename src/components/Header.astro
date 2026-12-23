@@ -61,10 +61,19 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
    * see the wrapper itself. The transition name therefore sits on the nav.
    */
   .site-header {
-    /* Where the bar sits. LanguageMenu places its menu by these too. */
-    --nav-top: max(0.75rem, env(safe-area-inset-top));
-    --nav-side: max(0.75rem, (100% - var(--measure) - 2rem) / 2);
-    --nav-height: 3.25rem;
+    /*
+     * Where the bar sits. It reaches past the text column by the outset, so that
+     * the name starts, and the last icon ends, exactly where the text does. On
+     * phones it stops 0.625rem from the edge of the screen. LanguageMenu places its
+     * menu by these too.
+     */
+    --nav-outset: 1.125rem;
+    --nav-side: max(
+      0.625rem,
+      var(--gutter) - var(--nav-outset),
+      (100% - var(--measure)) / 2 - var(--nav-outset)
+    );
+    --nav-height: 3.375rem;
     position: fixed;
     top: var(--nav-top);
     left: 0;
@@ -81,14 +90,16 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
     /*
      * Baseline, not center: Newsreader (the name) and Inter (the links) sit at
      * different heights in their line boxes, so centered boxes would leave the
-     * name about 1px high. The 2.5rem links are the tallest items and fill the
+     * name about 1px high. The 2.75rem links are the tallest items and fill the
      * bar, which keeps the row vertically centered.
      */
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
     min-height: var(--nav-height);
-    padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+    padding: 0.25rem;
+    /* The 1px is the bar's border. */
+    padding-left: calc(min(var(--nav-outset), var(--gutter) - 0.625rem) - 1px);
     border-radius: var(--radius-pill);
   }
 
@@ -110,7 +121,6 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
     flex: none;
     display: flex;
     align-items: center;
-    gap: 0.125rem;
   }
 
   .nav-links {
@@ -121,11 +131,11 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 2.5rem;
-    padding-inline: 0.9rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
     border-radius: var(--radius-pill);
     color: var(--fg);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     font-weight: 550;
     text-decoration: none;
     transition: background-color 200ms ease;
@@ -137,8 +147,8 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     border-radius: var(--radius-pill);
@@ -207,9 +217,6 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
   }
 
   @media (max-width: 26rem) {
-    .nav {
-      padding-left: 1rem;
-    }
     .nav-links a {
       padding-inline: 0.75rem;
     }
@@ -219,7 +226,6 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
   @media (max-width: 23rem) {
     .nav {
       gap: 0.5rem;
-      padding-left: 0.875rem;
     }
     .brand {
       font-size: 1.0625rem;
@@ -232,9 +238,6 @@ const isCurrent = (href: string) => !href.includes('#') && path === href;
 
   /* The smallest (320 px), where "Publicaciones" is the longest label. */
   @media (max-width: 21rem) {
-    .nav {
-      padding-left: 0.75rem;
-    }
     .brand {
       font-size: 1rem;
     }

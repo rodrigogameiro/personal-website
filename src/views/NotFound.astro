@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import { person } from '../data/profile';
 import { localeOf, routes, translator } from '../i18n/locales';
 import { ui } from '../i18n/ui';
+import { typeset } from '../lib/typography';
 
 const locale = localeOf(Astro.currentLocale);
 const t = translator(locale);
@@ -17,7 +18,7 @@ const t = translator(locale);
   <div class="not-found">
     <p class="code">404</p>
     <h1 class="page-title">{t(ui.notFound.heading)}</h1>
-    <p class="page-intro">{t(ui.notFound.intro)}</p>
+    <p class="page-intro">{typeset(t(ui.notFound.intro))}</p>
     <a class="more-link" href={routes.home[locale]}>
       {t(ui.notFound.home)}
       <Icon name="arrow-right" size={16} />
@@ -33,8 +34,7 @@ const t = translator(locale);
   .code {
     margin-bottom: 0.75rem;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     font-weight: 600;
-    letter-spacing: 0.12em;
   }
 </style>
