@@ -88,6 +88,8 @@ const media = defineCollection({
     title: z.string(),
     /** The talk's own title, when it had one. */
     talkTitle: z.string().optional(),
+    /** The language of the titles, when it is not English. */
+    language: z.string().optional(),
     /** Who hosted the event, or the outlet that published the piece. */
     source: z.string(),
     location: place.optional(),

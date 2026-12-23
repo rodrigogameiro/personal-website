@@ -14,8 +14,9 @@ const { item } = Astro.props;
 const locale = localeOf(Astro.currentLocale);
 const t = translator(locale);
 
-// Titles stay as published, so on a page in another language they say theirs.
-const titleLang = locale === 'en' ? undefined : 'en';
+// Titles stay as published: one in another language than the page says so.
+const { language = 'en' } = item;
+const titleLang = language === locale ? undefined : language;
 ---
 
 <li class="media" id={item.id}>
