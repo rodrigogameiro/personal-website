@@ -224,6 +224,7 @@ a:hover {
  * .scroll-edge repeats the same picture over the content, only along the top, so
  * text fades out as it scrolls under the bar instead of showing above it. It is a
  * sibling of the bar: a mask on an ancestor would cut the bar's blur off.
+ * src/lib/portrait.ts draws the same lights in the link-preview picture.
  */
 
 .ambient,
