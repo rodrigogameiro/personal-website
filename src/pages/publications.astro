@@ -59,10 +59,7 @@ const orcid = profiles.find((p) => p.id === 'orcid');
 <BaseLayout title={title} description={description} schema={schema}>
   <header class="page-header">
     <h1 class="page-title">Publications</h1>
-    <p class="page-intro">
-      Peer-reviewed papers and preprints, newest first. Each entry gives the author list as
-      published.
-    </p>
+    <p class="page-intro">Peer-reviewed papers and preprints, newest first.</p>
     <ul class="chips" aria-label="Publication profiles">
       {[scholar, orcid].map(
         (profile) =>
