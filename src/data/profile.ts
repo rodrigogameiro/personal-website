@@ -7,7 +7,8 @@
 import type { Localized } from '../i18n/locales';
 
 export interface Email {
-  label: string | Localized;
+  /** An institution's name reads alike in every language. */
+  label: 'Harvard' | 'MIT' | Localized;
   address: string;
 }
 
