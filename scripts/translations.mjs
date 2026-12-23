@@ -12,11 +12,11 @@
  *   npm run translations:check                   only check (part of every build)
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { locales } from '../src/i18n/locales.ts';
+import { defaultLocale, locales } from '../src/i18n/locales.ts';
 
 const LOCK = 'src/i18n/translations.lock.json';
 
@@ -36,8 +36,8 @@ export function collect(content, place = [], ownLanguage = undefined) {
   }
   return Object.entries(content).flatMap(([key, value]) => {
     const step = (Array.isArray(content) && value?.id) || key;
-    // A title is not translated into the language that it is in.
-    const own = key === 'titleTranslation' ? content.language : undefined;
+    // A title is not translated into the language that it is in, which is English unless it says so.
+    const own = key === 'titleTranslation' ? (content.language ?? defaultLocale) : undefined;
     return collect(value, [...place, step], own);
   });
 }
@@ -82,13 +82,13 @@ export function compare(texts, saved) {
 
 /** The texts of the site, each with the file it is in. */
 async function siteTexts() {
-  const files = readdirSync('src/data').map((file) => `src/data/${file}`);
-  const all = [...files, 'src/i18n/ui.ts'].map(async (file) => {
-    const { name, ext } = path.parse(file);
-    const content =
-      ext === '.json'
-        ? { [name]: JSON.parse(readFileSync(file, 'utf8')) }
-        : await import(pathToFileURL(file).href);
+  const data = readdirSync('src/data', { recursive: true })
+    .filter((file) => /\.(json|ts)$/.test(file))
+    .map((file) => `src/data/${file}`);
+  const all = [...data, 'src/i18n/ui.ts'].map(async (file) => {
+    const content = file.endsWith('.json')
+      ? { [path.basename(file, '.json')]: JSON.parse(readFileSync(file, 'utf8')) }
+      : await import(pathToFileURL(file).href);
     return collect(content).map((text) => ({ ...text, file }));
   });
   return (await Promise.all(all)).flat();
@@ -96,6 +96,8 @@ async function siteTexts() {
 
 const languageNames = new Intl.DisplayNames(['en'], { type: 'language' });
 const list = (languages) => languages.map((locale) => languageNames.of(locale)).join(', ');
+/** A name as an argument of a command. Some have a space, such as "mediaKinds.Invited talk". */
+const argument = ({ name }) => (/\s/.test(name) ? `"${name}"` : name);
 
 function describe({ name, file, content, needed, languages }) {
   const changed = needed.filter((locale) => !languages.includes(locale));
@@ -126,7 +128,7 @@ async function main() {
       `Changed in one language but not in the others:\n\n${waiting.map(describe).join('\n\n')}`,
       'Update those languages, then run: npm run translations\n' +
         'If they are right as they are: npm run translations -- --confirm ' +
-        waiting.map(({ name }) => name).join(' '),
+        waiting.map(argument).join(' '),
     );
   }
   if (values.check && unsaved.length > 0) {
@@ -150,4 +152,5 @@ async function main() {
   console.log(`✔ ${texts.length} texts, each up to date in ${list(locales)}.`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+// When run, not when the tests import it. The real path, so that a link to this file runs too.
+if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
